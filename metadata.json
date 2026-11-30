@@ -1,0 +1,8 @@
+{
+  "name": "Práctica Administrativa",
+  "description": "Plataforma interactiva de práctica en Contabilidad, Excel y Word con tutor IA para estudiantes de Asistente Administrativo Contable en Chile.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

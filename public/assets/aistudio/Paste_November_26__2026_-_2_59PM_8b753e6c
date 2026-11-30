@@ -1,0 +1,310 @@
+# PROMPT PARA AGREGAR EL MÓDULO WORD A LA APP EXISTENTE
+
+Pega todo lo que está debajo de la línea en el chat de tu app en Google AI Studio (modo Build).
+Si AI Studio se corta por el largo, pégalo en dos partes: primero las secciones 1 a 4 y después la sección 5 (las actividades).
+
+---
+
+## 1. CONTEXTO Y REGLAS DE INTEGRACIÓN
+
+La app "Práctica Administrativa" ya está creada y funcionando. **Agrega las nuevas actividades del módulo Word** sin romper lo que existe:
+
+- Antes de cambiar código, revisa la estructura actual (módulos, `actividades.json`, flujo de revisión, guardado de progreso) y **reutiliza los mismos componentes**: mapa de niveles con candados, pantalla de actividad, botón "Revisar mi trabajo", pantalla de resultado con ✅/❌ y pistas, contador de intentos, desbloqueo al 100% y guardado de progreso.
+- **No modifiques los módulos de Contabilidad ni Excel.**
+- Si ya existe un módulo Word, **reemplaza sus niveles por los de este prompt**. Mantén el botón "Practicar con un ejercicio nuevo" (generado por IA) usando estas actividades como ejemplo de estilo.
+- El progreso que ya tengan guardado los usuarios en otros módulos no se debe perder.
+- Las actividades nuevas se agregan a `actividades.json` (o al archivo de actividades que use la app).
+
+Las actividades vienen del material oficial del curso de Fundación TACAL: "Plantilla Maestra: Dominio de Microsoft Word y sus Comandos" y "Manual clase 1: Configuración de Página y Formatos Corporativos".
+
+## 2. TIPOS DE ACTIVIDAD DEL MÓDULO WORD
+
+1. **Quiz:** preguntas de alternativas (a, b, c, d), una por pantalla. Si la respuesta es incorrecta, muestra la pista de esa pregunta, nunca la respuesta correcta. Al terminar, el alumno reintenta solo las que falló. Se aprueba con 100%. Se revisa por código, sin IA, pero la IA puede escribir el comentario general.
+2. **Práctica con archivo .docx:** el alumno lee teoría e instrucciones, descarga la plantilla .docx cuando la actividad la tenga (generada en el navegador con la librería `docx` de npm), trabaja en **Microsoft Word real**, guarda y **sube el .docx**. La app lo revisa.
+
+Cada actividad muestra: título, objetivo, tiempo estimado, teoría breve, instrucciones paso a paso, atajos útiles y un botón "Descargar instrucciones en PDF".
+
+## 3. CÓMO REVISAR EL .DOCX (MUY IMPORTANTE)
+
+**NO uses mammoth.js para revisar**, porque descarta márgenes, fuentes, tamaños, interlineado, sangrías y alineación. Usa **JSZip** + **DOMParser**:
+
+1. Abre el .docx con JSZip y lee `word/document.xml`, `word/styles.xml` y, si existe, `word/numbering.xml`.
+2. Para cada párrafo `w:p`, obtén sus propiedades **efectivas** resolviendo la herencia: propiedades directas del párrafo o del run → estilo del párrafo (`w:pStyle`, incluyendo `w:basedOn`) → estilo Normal → `w:docDefaults`.
+3. Tabla de conversión:
+
+| Propiedad | Dónde está en el XML | Conversión |
+|---|---|---|
+| Tamaño de página | `w:sectPr/w:pgSz` w:w, w:h | twips; 1 cm = 567. Carta = 12240 × 15840 (21,59 × 27,94 cm). A4 = 11906 × 16838 |
+| Orientación | `w:pgSz w:orient` | sin atributo o "portrait" = vertical |
+| Márgenes | `w:pgMar` top, bottom, left, right | twips → cm. 2,5 cm = 1418 · 3,0 cm = 1701 |
+| Alineación | `w:pPr/w:jc` | left/start = izquierda · center · right/end = derecha · both = justificado |
+| Interlineado | `w:spacing w:line` (lineRule auto) | 240 = 1,0 · 276 = 1,15 · 360 = 1,5 · 480 = 2,0 |
+| Espaciado anterior/posterior | `w:spacing w:before` / `w:after` | twips; 20 = 1 pt (8 pt = 160 · 10 pt = 200 · 12 pt = 240) |
+| Sangría primera línea | `w:ind w:firstLine` | 1,25 cm ≈ 709 |
+| Sangría francesa | `w:ind w:hanging` | 1,5 cm ≈ 850 |
+| Fuente | `w:rPr/w:rFonts w:ascii` | nombre de la fuente |
+| Tamaño | `w:sz` | medios puntos: 22 = 11 pt · 24 = 12 · 26 = 13 · 28 = 14 · 32 = 16 |
+| Color | `w:color w:val` | hex (002060 = azul marino · E36C0A = naranjo) |
+| Negrita / cursiva / subrayado | `w:b` · `w:i` · `w:u` | presente y distinto de "0"/"false" |
+| Resaltado | `w:highlight w:val` | "yellow" |
+| Mayúsculas por formato | `w:caps` | cuenta como mayúsculas |
+| Estilo del párrafo | `w:pStyle w:val` | acepta Heading1 / Ttulo1 / Título 1 y Heading2 / Ttulo2 / Título 2 (Word en español guarda IDs como "Ttulo1"); compara también el `w:name` del estilo en styles.xml |
+| Lista numerada / viñetas | `w:numPr` en el párrafo | numFmt en numbering.xml: decimal = numerada, bullet = viñetas |
+| Tabla | `w:tbl`, `w:tr`, `w:tc` | sombreado: `w:shd w:fill` distinto de auto/FFFFFF |
+
+4. **Detecciones de limpieza (criterio "auditoría con ¶"):**
+   - **Doble Enter:** párrafos vacíos (sin texto) entre dos párrafos con texto. Ignora los que estén dentro de tablas y al final del documento.
+   - **Espacios fantasma:** texto con 2 o más espacios seguidos o que empieza con espacios.
+   - **Tabulaciones usadas como sangría:** `w:tab` al inicio de un párrafo de cuerpo.
+5. **Tolerancias:** ±0,05 cm en medidas, ±0,5 pt en tamaños y espaciados, ±10 en el valor de interlineado. Compara fuentes sin distinguir mayúsculas.
+6. Convierte el documento a texto plano y envíalo a la IA junto con los resultados de la validación, para que revise ortografía, mayúsculas, nombres propios y redacción, y escriba las pistas.
+7. Si el archivo no es .docx (por ejemplo .doc o .pdf), muestra: "Guarda tu archivo como Documento de Word (.docx) con F12 y vuelve a subirlo".
+
+La regla del tutor IA es la misma del resto de la app: **nunca entrega la respuesta ni el valor exacto de la medida**. Guía con preguntas y le dice al alumno dónde mirar (pestaña, grupo, cuadro de diálogo). Ejemplos para el módulo Word:
+
+| Error detectado | ❌ Pista mala | ✅ Pista buena |
+|---|---|---|
+| Margen izquierdo en 2,54 cm | "Debe ser 3,0 cm" | "Tus márgenes laterales no coinciden con el estándar Normal corporativo. Revisa Disposición > Márgenes > Márgenes personalizados." |
+| Interlineado 1,15 en vez de 1,5 | "Pon interlineado 1,5" | "La separación entre líneas de tus párrafos no es la pedida. Revisa el iniciador del grupo Párrafo o prueba el atajo de interlineado que viste en clases." |
+| Párrafos vacíos entre párrafos | "Borra los Enter" | "Activa Mostrar todo (¶) y mira entre tus párrafos. ¿Qué ves? ¿Qué herramienta separa párrafos sin usar Enter?" |
+| Sangría hecha con espacios | "Usa sangría de primera línea" | "Al inicio de tu párrafo hay espacios. Si cambias la fuente o la impresora, ¿quedaría igual? Busca otra forma de desplazar solo la primera línea." |
+| Título con formato manual (no estilo) | "Aplica Título 1" | "Tu título se ve bien, pero si mañana piden cambiar todos los títulos, ¿tendrías que hacerlo uno por uno? Revisa el grupo Estilos." |
+| Fecha centrada | "Va a la derecha" | "En una carta o memorándum formal, ¿dónde se ubica la ciudad y fecha?" |
+
+## 4. ESTÁNDAR CORPORATIVO TACAL (valores únicos para las rúbricas)
+
+Usa estos valores en todas las actividades, salvo que la actividad diga otra cosa:
+- Papel **Carta** (21,59 × 27,94 cm), orientación **vertical**.
+- Márgenes **Normal**: superior e inferior **2,5 cm**, izquierdo y derecho **3,0 cm**.
+- Cuerpo: **Arial 11 pt**, negro o automático, **justificado**.
+- Fecha: **alineada a la derecha**. Firma o cierre: **centrado**.
+- Separar párrafos con **espaciado posterior** en pt, nunca con doble Enter.
+- Fuentes aceptadas para títulos: **Montserrat o Arial** (Montserrat no viene instalada en Windows, así que acepta ambas).
+
+## 5. ACTIVIDADES NUEVAS DEL MÓDULO WORD (en orden)
+
+### W0 · Quiz: Interfaz y conceptos de Word
+Tipo: quiz · Tiempo: 10 min · Objetivo: verificar la teoría antes de practicar.
+
+| N.º | Pregunta | Alternativas | Correcta | Pista si falla |
+|---|---|---|---|---|
+| 1 | ¿En qué pestaña se configuran Márgenes, Orientación y Tamaño de papel? | a) Revisar · b) Disposición · c) Correspondencia · d) Referencias | b | Piensa en la pestaña que organiza la estructura física de la hoja. |
+| 2 | ¿Cuáles son las medidas del papel Carta usado en Chile? | a) 21,0 × 29,7 cm · b) 21,59 × 27,94 cm · c) 21,59 × 35,56 cm · d) 14,8 × 21,0 cm | b | Una de las opciones es A4 (europeo) y otra es Oficio, que es más largo. |
+| 3 | ¿Qué medidas tiene el margen Normal corporativo? | a) 1,27 cm en todos los bordes · b) Sup./Inf. 2,5 cm; Izq./Der. 3,0 cm · c) Sup./Inf. 5,0 cm; Izq./Der. 1,0 cm · d) 0,5 cm en todos | b | 1,27 cm en todos los bordes corresponde al margen Estrecho. |
+| 4 | ¿Qué sangría deja la primera línea en el margen y desplaza las siguientes (glosarios y bibliografías)? | a) Primera línea · b) Derecha · c) Francesa · d) Encuadernación | c | Es lo contrario de la sangría de primera línea. |
+| 5 | ¿Por qué no se usa la barra espaciadora para hacer sangrías? | a) Borra letras · b) Genera desplazamientos irregulares y descuadra al cambiar fuente o impresora · c) Activa modo lectura · d) Cambia el papel a Oficio | b | ¿Todos los espacios miden lo mismo en todas las fuentes? |
+| 6 | ¿Diferencia entre Interlineado y Espaciado posterior? | a) Son lo mismo · b) Interlineado: entre líneas del mismo párrafo; Espaciado posterior: entre un párrafo y el siguiente · c) Uno es solo para títulos y el otro para tablas · d) Uno se mide en kilogramos | b | Uno trabaja dentro del párrafo y el otro entre párrafos. |
+| 7 | ¿Qué alineación deja rectos ambos bordes y es el estándar del cuerpo de cartas e informes? | a) Izquierda (Ctrl+Q) · b) Centrar (Ctrl+T) · c) Derecha (Ctrl+D) · d) Justificar (Ctrl+J) | d | Busca la que alinea con los dos márgenes a la vez. |
+| 8 | En una carta formal, ¿cómo se alinean la fecha y la firma? | a) Fecha izquierda, firma justificada · b) Fecha derecha (Ctrl+D), firma centrada (Ctrl+T) · c) Fecha centrada, firma derecha · d) Ambas justificadas | b | Recuerda el modelo de carta formal que viste en clases. ¿Dónde va "Santiago, …"? |
+| 9 | ¿Qué fuente y tamaño es el estándar para el cuerpo de documentos administrativos? | a) Comic Sans o Brush Script 16 pt · b) Arial o Calibri 11 o 12 pt · c) Impact o Algerian 8 pt · d) Courier New 18 pt | b | Piensa en fuentes limpias, sobrias y en un tamaño legible. |
+| 10 | Escribiste un párrafo con Bloq Mayús activado. ¿Qué comando lo pasa a Tipo oración sin reescribir? | a) Mostrar todo (¶) · b) Cambiar mayúsculas y minúsculas (Aa o Mayús+F3) · c) Aumentar sangría · d) Orientación horizontal | b | Está en el grupo Fuente y su ícono tiene dos letras. |
+| 11 | ¿Principal ventaja de usar Estilos (Normal, Título 1, Título 2)? | a) Uniformidad y actualizar todo modificando el estilo una vez · b) Impiden guardar · c) Cambian el idioma · d) Eliminan márgenes | a | ¿Qué pasa si tu jefatura pide cambiar el color de todos los subtítulos de un informe de 100 páginas? |
+| 12 | Con Mostrar todo (¶) activo ves muchos puntos (······) y varios ¶ vacíos seguidos. ¿Qué indica? | a) Listo para imprimir · b) Se usaron espacios para alinear y varios Enter para separar párrafos · c) Fuentes protegidas · d) Papel Oficio | b | Cada punto representa una pulsación de una tecla y cada ¶ otra. ¿Cuáles? |
+
+### W1 · Formato de fuente y Copiar formato (brocha)
+Tipo: práctica .docx con plantilla · Tiempo: 15 min
+Teoría: el grupo Fuente cambia el aspecto de las letras seleccionadas. La brocha (Copiar formato, Ctrl+Mayús+C) copia el estilo de un texto a otro. Borrar formato: Ctrl+Barra espaciadora.
+**Plantilla a generar** (Arial 11, 5 párrafos numerados, sin formato):
+1. "Fundación TACAL impulsa la formación de asistentes administrativos."
+2. "La redacción profesional es una competencia clave en la oficina."
+3. "Nuestro compromiso es la INCLUSIÓN LABORAL de cada participante."
+4. "esta línea debe quedar en mayúsculas sostenidas."
+5. "Esta oración debe verse igual que la primera."
+
+Instrucciones:
+1. Línea 1: Negrita (Ctrl+N) y color Azul Marino (#002060).
+2. Línea 2: Cursiva (Ctrl+K), fuente Georgia, 12 pt.
+3. Línea 3: Subrayado (Ctrl+S) y resaltado amarillo **solo** en las palabras "INCLUSIÓN LABORAL".
+4. Línea 4: convertir a MAYÚSCULAS con Mayús+F3 o con el botón Aa.
+5. Línea 5: usar Copiar formato desde la línea 1.
+6. Guardar como `W1_Formato_Fuente_[SuNombre].docx`.
+
+Rúbrica (código):
+- Línea 1: todos los runs con negrita y color 002060.
+- Línea 2: cursiva, fuente Georgia, 24 medios puntos.
+- Línea 3: subrayado + highlight yellow en "INCLUSIÓN LABORAL", **y el resto de la línea sin resaltado** (pista si resaltó todo: "¿Resaltaste solo las palabras pedidas o toda la línea?").
+- Línea 4: texto en mayúsculas (o `w:caps`).
+- Línea 5: mismo formato que la línea 1 (negrita + 002060).
+- El texto no fue modificado (compara el texto normalizado, sin mayúsculas, con la plantilla).
+
+### W2 · Configuración de página: tamaño Carta y márgenes corporativos
+Tipo: práctica .docx sin plantilla · Tiempo: 15 min
+Teoría: los márgenes son el espacio entre el borde del papel y el texto. Normal corporativo: 2,5 / 3,0 cm. Estrecho: 1,27 cm. Moderado: 2,54 arriba y abajo, 1,91 a los lados. Carta: 21,59 × 27,94 cm (estándar en Chile). Oficio: 21,59 × 35,56 cm (contratos). A4: 21,0 × 29,7 cm.
+Instrucciones:
+1. Crear un documento en blanco.
+2. Activar Vista > Regla y Vista > Panel de navegación, y Mostrar todo (¶).
+3. Disposición > Tamaño > Carta.
+4. Disposición > Márgenes > Márgenes personalizados: superior 2,5, inferior 2,5, izquierdo 3,0, derecho 3,0 cm.
+5. Escribir como título "Configuración de página" y debajo un párrafo explicando para qué sirven los márgenes (mínimo 3 líneas).
+6. Verificar en la regla que el área de escritura mida 15,59 cm de ancho.
+7. Guardar como `W2_Configuracion_Pagina_[SuNombre].docx`.
+
+Rúbrica (código): pgSz Carta, orientación vertical, los 4 márgenes correctos, el documento tiene texto. Rúbrica (IA): el párrafo explica correctamente la función de los márgenes (lectura, encuadernación o archivado, evitar cortes al imprimir).
+Pista típica: si eligió A4 → "Compara las medidas de tu hoja con el papel que se usa en las oficinas en Chile."
+
+### W3 · Comunicado interno: alineación, interlineado y lista numerada
+Tipo: práctica .docx con plantilla · Tiempo: 15 min
+Teoría: Izquierda (Ctrl+Q) para textos generales, Centrar (Ctrl+T) para títulos, Derecha (Ctrl+D) para fechas, Justificar (Ctrl+J) para cuerpos de texto. Interlineado: Ctrl+1 (sencillo), Ctrl+5 (1,5), Ctrl+2 (doble).
+**Plantilla a generar** (Arial 11, todo alineado a la izquierda, interlineado sencillo):
+- "COMUNICADO INTERNO DE CAPACITACIÓN — FUNDACIÓN TACAL"
+- "Santiago de Chile, noviembre de 2026"
+- "Estimados participantes, el presente documento tiene como propósito certificar el dominio práctico de los comandos de Microsoft Word aplicados a la gestión administrativa moderna, fortaleciendo la autonomía y calidad en cada puesto de trabajo."
+- "Requisito uno: Presentar currículum vitae actualizado."
+- "Requisito dos: Completar la ficha de inscripción digital."
+- "Requisito tres: Aprobar la evaluación práctica de aula."
+
+Instrucciones:
+1. Centrar el título (Ctrl+T).
+2. Alinear la fecha a la derecha (Ctrl+D).
+3. Justificar el párrafo (Ctrl+J) y aplicarle interlineado 1,5 (Ctrl+5).
+4. Convertir los tres requisitos en una **lista numerada**.
+5. Guardar como `W3_Comunicado_[SuNombre].docx`.
+
+Rúbrica (código): título jc=center; fecha jc=right; párrafo jc=both y line=360; los 3 requisitos con `w:numPr` y formato decimal; sin espacios usados para alinear.
+Pista típica: si centró la fecha con espacios → "Activa ¶. ¿Moviste la fecha con la barra espaciadora o con un botón de alineación?"
+
+### W4 · Párrafos profesionales: alineaciones, espaciado y sangrías
+Tipo: práctica .docx sin plantilla · Tiempo: 20 min
+Teoría: la sangría de primera línea (1,25 cm) marca el inicio de cada párrafo. La sangría francesa (Ctrl+F) se usa en glosarios: el término sobresale y la definición queda en bloque. El espaciado posterior separa párrafos sin usar Enter.
+Instrucciones:
+1. Línea 1: "Santiago, 17 de noviembre de 2026", alineada a la derecha (Ctrl+D).
+2. Línea 2: "COMUNICADO INTERNO N.º 04/2026", centrada (Ctrl+T) y en negrita (Ctrl+N).
+3. Escribir dos párrafos informativos de al menos 4 líneas cada uno. Aplicarles justificado, interlineado 1,5, espaciado posterior 10 pt y sangría de primera línea 1,25 cm.
+4. Debajo, escribir dos definiciones cortas que empiecen con "Márgenes:" y "Sangría:" y aplicarles sangría francesa de 1,5 cm.
+5. Guardar como `W4_Parrafos_Sangrias_[SuNombre].docx`.
+
+Rúbrica (código):
+- Fecha: jc=right y texto que contenga "Santiago".
+- Título: jc=center y negrita.
+- Al menos 2 párrafos de cuerpo con más de 250 caracteres cada uno, jc=both, line=360, after=200 y firstLine≈709.
+- 2 párrafos que empiecen con "Márgenes:" y "Sangría:" con hanging≈850.
+- Cero párrafos vacíos entre párrafos y cero espacios fantasma.
+
+Rúbrica (IA): las definiciones son correctas y los párrafos tienen sentido y buena redacción.
+
+### W5 · Estilos corporativos y jerarquía
+Tipo: práctica .docx sin plantilla · Tiempo: 20 min
+Teoría: un estilo es un conjunto de formatos guardado. Se modifica con clic derecho sobre el estilo > Modificar. Si cambias el estilo, se actualizan todos los párrafos que lo usan. Los estilos de título generan el Panel de navegación y la tabla de contenido.
+Instrucciones:
+1. Modificar el estilo **Normal**: Arial 11 pt, justificado, interlineado 1,15, espaciado posterior 8 pt.
+2. Modificar **Título 1**: Montserrat o Arial 16 pt, negrita, color #002060, espaciado anterior 12 pt y posterior 6 pt.
+3. Modificar **Título 2**: Arial 13 pt, negrita, color #E36C0A, espaciado anterior 8 pt y posterior 4 pt.
+4. Redactar un esquema de informe con 2 capítulos (Título 1), 2 subcapítulos (Título 2) y un párrafo bajo cada uno (Normal).
+5. Revisar en Vista > Panel de navegación que aparezca la jerarquía.
+6. Guardar como `W5_Estilos_Corporativos_[SuNombre].docx`.
+
+Rúbrica (código, leyendo **styles.xml**, no el formato directo):
+- Estilo Normal: Arial, sz 22, jc both, line 276, after 160.
+- Título 1: Montserrat o Arial, sz 32, negrita, color 002060, before 240, after 120.
+- Título 2: Arial, sz 26, negrita, color E36C0A, before 160, after 80.
+- Al menos 2 párrafos con estilo Título 1, al menos 2 con Título 2 y al menos 4 párrafos Normal con texto.
+- **Formato manual aislado:** si los títulos tienen negrita, tamaño o color aplicados directamente en el run, pero el estilo en styles.xml no fue modificado, marcar como error. Pista: "Tus títulos se ven bien, pero ¿modificaste el estilo o solo le diste formato a cada título a mano?"
+
+### W6 · Saneamiento de texto descuadrado
+Tipo: práctica .docx con plantilla · Tiempo: 15 min
+Teoría: Borrar todo el formato (Ctrl+Barra espaciadora) devuelve el texto al estilo Normal. Cambiar mayúsculas y minúsculas (Aa o Mayús+F3) pasa el texto a Tipo oración. Aplicar estilo Normal: Ctrl+Mayús+N.
+**Plantilla a generar:** un párrafo de unas 4 líneas, todo en MAYÚSCULAS, en Comic Sans MS 15 pt, color rojo (FF0000), subrayado y con 6 espacios antes de la primera palabra. Texto sugerido: "      LA FUNDACIÓN INFORMA QUE A PARTIR DEL PRÓXIMO LUNES TODOS LOS INFORMES DEBERÁN ENTREGARSE EN FORMATO DIGITAL A LA COORDINACIÓN ADMINISTRATIVA, RESPETANDO LOS ESTÁNDARES DE PRESENTACIÓN DEFINIDOS POR LA INSTITUCIÓN PARA TODAS LAS ÁREAS."
+Instrucciones:
+1. Seleccionar el párrafo y presionar Ctrl+Barra espaciadora (Borrar todo el formato).
+2. Convertirlo a Tipo oración con el botón Aa.
+3. Borrar los espacios iniciales sobrantes.
+4. Aplicar el estilo Normal (Ctrl+Mayús+N).
+5. Corregir las mayúsculas de los nombres propios (Fundación).
+6. Guardar como `W6_Saneamiento_[SuNombre].docx`.
+
+Rúbrica (código):
+- Sin Comic Sans, sin color FF0000, sin subrayado y tamaño distinto de 15 pt.
+- Menos del 15% de letras en mayúscula y sin `w:caps`.
+- Sin espacios al inicio ni espacios dobles.
+- El párrafo usa el estilo Normal.
+- El contenido es el mismo (compara el texto normalizado en minúsculas).
+
+Rúbrica (IA): la primera letra va en mayúscula y "Fundación" está bien escrita.
+
+### W7 · Buscar y reemplazar + edición de tablas
+Tipo: práctica .docx con plantilla · Tiempo: 15 min
+Teoría: Ctrl+L abre Buscar y reemplazar y corrige una palabra en todo el documento de una vez. Al hacer clic en una tabla aparecen las pestañas contextuales Diseño de tabla y Disposición.
+**Plantilla a generar:**
+- Párrafo: "El formulario administrativo fue ingresado con un código ERRÓNEO en el sistema. Se solicita corregir todo registro ERRÓNEO antes del cierre de jornada para evitar un reporte ERRÓNEO."
+- Tabla de 4 columnas (N°, Nombre del Participante, Cargo Administrativo, Estado):
+  - 01 · María José Contreras · Asistente Contable · Aprobado
+  - 02 · Carlos Soto Méndez · Recepcionista Ejecutivo · En Curso
+  - Encabezado sin sombreado y columna Estado alineada a la izquierda.
+
+Instrucciones:
+1. Ctrl+L: buscar "ERRÓNEO" y reemplazar con "CORRECTO" > Reemplazar todos.
+2. Agregar una fila debajo de "Carlos Soto Méndez" (clic derecho > Insertar > Insertar filas debajo) y escribir "03", tu nombre, tu cargo y un estado.
+3. Cambiar el color de sombreado de la fila de encabezado.
+4. Centrar el texto de la columna Estado.
+5. Guardar como `W7_Reemplazar_Tablas_[SuNombre].docx`.
+
+Rúbrica (código):
+- Cero apariciones de "ERRÓNEO" y exactamente 3 de "CORRECTO".
+- La tabla tiene 4 filas: la fila 4 tiene las 4 celdas con texto y no repite a María José ni a Carlos.
+- Las celdas del encabezado tienen `w:shd` con fill distinto de auto/FFFFFF.
+- La columna Estado está centrada (jc=center) en todas las filas.
+
+Pista típica: si quedan "ERRÓNEO" → "Todavía quedan palabras por corregir. ¿Usaste Reemplazar o Reemplazar todos?"
+
+### W8 · Actividad final: Memorándum N.º 18/2026 (integradora)
+Tipo: práctica .docx sin plantilla (el alumno transcribe) · Tiempo: 40 min
+Contexto laboral: "Usted se desempeña como Asistente Administrativo en Fundación TACAL. Su jefatura le entrega este borrador en texto plano para que lo transcriba en Word y lo entregue con presentación ejecutiva, listo para difusión interna."
+**Texto base (mostrarlo en pantalla tal cual, en minúsculas y sin formato):**
+```
+santiago, 17 de noviembre de 2026
+MEMORÁNDUM N.º 18/2026 · GESTIÓN DOCUMENTAL CORPORATIVA
+1. propósito del comunicado
+el presente documento tiene por finalidad establecer los estándares oficiales de presentación visual que deberán cumplir todos los informes, cartas y actas emitidos por el área administrativa a partir del presente mes. la uniformidad documental fortalece nuestra imagen institucional y facilita la lectura ejecutiva.
+2. estándares obligatorios de configuración y formato
+todo documento oficial deberá elaborarse respetando estrictamente las siguientes especificaciones técnicas: tamaño de papel carta, márgenes normal de dos coma cinco centímetros superior e inferior y tres centímetros izquierdo y derecho, tipografía arial de once puntos y cuerpo de texto justificado.
+2.1. ordenamiento de párrafos y jerarquía
+los párrafos de desarrollo deberán mantener un interlineado de uno coma cinco líneas, una sangría de primera línea de uno coma veinticinco centímetros y un espaciado posterior de ocho puntos, evitando dejar líneas en blanco manuales mediante la tecla enter.
+atentamente, coordinación de asistencia administrativa · fundación tacal.
+```
+Instrucciones:
+1. Documento en blanco, guardar como `Memo_18_Estandares_Corporativos_[SuNombre].docx`. Papel Carta, vertical, márgenes 2,5 / 2,5 / 3,0 / 3,0 cm.
+2. Transcribir el texto corrigiendo las mayúsculas (inicio de oración y nombres propios: Santiago, Fundación TACAL) y revisar con F7.
+3. Modificar estilos: **Normal** en Arial 11 pt, negro, justificado, interlineado 1,5, espaciado posterior 8 pt y sangría de primera línea 1,25 cm. **Título 1** en Montserrat o Arial 14 pt, negrita, #002060, sin sangría. **Título 2** en Arial 12 pt, negrita, #E36C0A, sin sangría. *(En esta actividad los títulos son de 14 y 12 pt, distinto a W5, porque es un memorándum breve.)*
+4. Formato por bloque:
+   - Fecha: Arial 11, alineada a la derecha, sin sangría.
+   - Título del memorándum: Arial 14 pt, negrita, centrado, sin sangría.
+   - "1. Propósito del comunicado" y "2. Estándares obligatorios…": estilo Título 1.
+   - "2.1. Ordenamiento de párrafos y jerarquía": estilo Título 2.
+   - Los 3 párrafos de desarrollo: estilo Normal.
+   - Cierre ("Atentamente, Coordinación…"): Arial 11, negrita, centrado, sin sangría.
+5. Auditoría con ¶ (sin espacios dobles ni Enter vacíos), vista previa con Ctrl+P y guardar con Ctrl+G.
+
+Rúbrica (código), cada ítem es un criterio con ✅/❌:
+1. Página Carta, vertical, márgenes 2,5 / 2,5 / 3,0 / 3,0.
+2. Fecha a la derecha, sin sangría (firstLine 0).
+3. Título del memorándum centrado, negrita, 14 pt, sin sangría.
+4. Dos párrafos con estilo Título 1 y estilo Título 1 en styles.xml con sz 28, negrita y color 002060.
+5. Un párrafo con estilo Título 2 y estilo Título 2 con sz 24, negrita y color E36C0A.
+6. Tres párrafos de cuerpo con Arial 11, justificado, line 360, after 160 y firstLine ≈ 709.
+7. Cierre centrado, negrita, sin sangría.
+8. Limpieza: cero párrafos vacíos entre contenidos y cero espacios dobles.
+
+Rúbrica (IA):
+9. Mayúsculas correctas al inicio de cada oración y en nombres propios ("Santiago", "Fundación TACAL", "Coordinación de Asistencia Administrativa").
+10. Transcripción fiel y sin faltas de ortografía (compara con el texto base; ignora mayúsculas y diferencias menores de puntuación).
+
+### W9 · Quiz de atajos esenciales (opcional, repaso)
+Tipo: quiz · Pregunta tipo "¿Qué atajo sirve para…?" con 4 alternativas tomadas de esta lista (Word en español, Windows):
+Negrita Ctrl+N · Cursiva Ctrl+K · Subrayado Ctrl+S · Alinear izquierda Ctrl+Q · Centrar Ctrl+T · Alinear derecha Ctrl+D · Justificar Ctrl+J · Interlineado sencillo Ctrl+1 · Interlineado 1,5 Ctrl+5 · Interlineado doble Ctrl+2 · Deshacer Ctrl+Z · Rehacer Ctrl+Y · Guardar Ctrl+G · Guardar como F12 · Imprimir Ctrl+P · Buscar Ctrl+B · Reemplazar Ctrl+L · Seleccionar todo Ctrl+E · Ortografía F7 · Cambiar mayúsculas Mayús+F3 · Salto de página Ctrl+Enter · Borrar formato Ctrl+Barra espaciadora · Copiar formato Ctrl+Mayús+C · Pegar texto sin formato Ctrl+Alt+V
+Genera 10 preguntas al azar en cada intento, con distractores tomados de la misma lista.
+
+## 6. CONSEJOS TACAL (mostrar como tip aleatorio en la pantalla de resultado)
+- Guarda siempre en dos formatos: .docx editable (F12) y PDF para enviar (Archivo > Exportar).
+- Al copiar desde internet o un correo, pega sin formato con Ctrl+Alt+V para no descuadrar tu informe.
+- Activa la Regla (Vista > Regla) antes de maquetar para ver márgenes y sangrías.
+- Doble clic en la brocha de Copiar formato la deja activa para varios textos. Sales con Esc.
+- Nunca separes párrafos con doble Enter: usa Espaciado posterior de 8 a 12 pt.
+- Si siempre usas Carta, márgenes 2,5 / 3,0 y Arial 11, usa "Establecer como predeterminado".
+- Antes de imprimir: revisa márgenes, F7 y vista previa con Ctrl+P.
+- Si Word se cierra solo: Archivo > Información > Administrar documento > Recuperar documentos no guardados.
+
+## 7. ORDEN DE IMPLEMENTACIÓN
+1. Primero construye el lector .docx con JSZip y la resolución de herencia de estilos, y pruébalo con W2 (lo más simple: solo página y márgenes).
+2. Después W0 (quiz) y W3.
+3. Luego el resto de niveles, en orden.
+4. Al final, muestra en el mapa del módulo Word un resumen: "9 actividades · basado en el material de Fundación TACAL".

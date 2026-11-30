@@ -1,0 +1,1306 @@
+{
+  "planDeCuentas": [
+    "Caja",
+    "Bancos",
+    "Clientes",
+    "Deudores",
+    "Documentos a Cobrar",
+    "IVA Crédito",
+    "Mercadería",
+    "Inversiones Temporales",
+    "Mobiliario y Equipos",
+    "Vehículo de Reparto",
+    "Equipo de Computación",
+    "Inmueble",
+    "Departamento en Viña del Mar",
+    "Gastos de Organización",
+    "Gastos de Instalación",
+    "Gastos de Instalación de Aire Acondicionado",
+    "Seguros Anticipados",
+    "Pagos a cuenta del impuesto a la renta (PPM)",
+    "IVA Débito",
+    "Proveedores",
+    "Acreedores",
+    "Documentos por Pagar",
+    "Préstamos Bancarios",
+    "Préstamos Bancarios a Corto Plazo",
+    "Préstamos Bancarios a Largo Plazo",
+    "Capital Social",
+    "Cuota Laboral por Pagar",
+    "Reserva para Prestaciones Laborales",
+    "Sueldos Pendientes de Pago",
+    "Comisiones Cobradas por Anticipado",
+    "AFP por Pagar",
+    "Salud por Pagar",
+    "Alquileres Pagados",
+    "Arriendos Pagados",
+    "Compras",
+    "Compras Varias",
+    "Gastos de Compras",
+    "Sueldos Pagados",
+    "Remuneraciones",
+    "Bonificaciones Pagadas",
+    "Cuota Laboral Pagada",
+    "Indemnizaciones Pagadas",
+    "Aguinaldos Pagados",
+    "Bono Pagado",
+    "Intereses Gasto",
+    "Devoluciones de Ventas",
+    "Rebajas de Ventas",
+    "Gastos Varios",
+    "Seguros Vencidos",
+    "Servicios Básicos",
+    "Ventas",
+    "Intereses Producto (ganados)",
+    "Devoluciones de Compra",
+    "Comisiones Ganadas"
+  ],
+  "actividades": [
+    {
+      "id": "C1",
+      "modulo": "contabilidad",
+      "orden": 1,
+      "tipo": "clasificacion",
+      "titulo": "Nivel C1 – Torpedo: clasificación de cuentas",
+      "objetivo": "Clasificar correctamente cuentas contables chilenas en Activo, Pasivo, Pérdida o Ganancia según el plan de cuentas.",
+      "teoria": "El Activo es todo lo que la empresa posee o tiene derecho a cobrar. El Pasivo representa las obligaciones con terceros e incluye el Patrimonio (lo que la empresa debe a sus dueños, como el Capital Social). Pérdida agrupa los gastos y costos del período, mientras que Ganancia corresponde a los ingresos obtenidos en el período.",
+      "enunciado": "Clasifica cada cuenta seleccionando si corresponde a Activo, Pasivo, Pérdida o Ganancia. Presta especial atención a las cuentas de patrimonio, devoluciones y cobros anticipados.",
+      "opcionesClasificacion": ["Activo", "Pasivo", "Pérdida", "Ganancia"],
+      "cuentas": [
+        { "nombre": "Caja", "esperado": "Activo", "grupo": "Activo circulante" },
+        { "nombre": "Bancos", "esperado": "Activo", "grupo": "Activo circulante" },
+        { "nombre": "Documentos a Cobrar", "esperado": "Activo", "grupo": "Activo circulante" },
+        { "nombre": "IVA Crédito", "esperado": "Activo", "grupo": "Activo circulante" },
+        { "nombre": "Mercadería", "esperado": "Activo", "grupo": "Activo circulante" },
+        { "nombre": "Inversiones Temporales", "esperado": "Activo", "grupo": "Activo circulante" },
+        { "nombre": "Mobiliario y Equipos", "esperado": "Activo", "grupo": "Activo fijo" },
+        { "nombre": "Vehículo de Reparto", "esperado": "Activo", "grupo": "Activo fijo" },
+        { "nombre": "Equipo de Computación", "esperado": "Activo", "grupo": "Activo fijo" },
+        { "nombre": "Gastos de Organización", "esperado": "Activo", "grupo": "Otros activos" },
+        { "nombre": "Gastos de Instalación", "esperado": "Activo", "grupo": "Otros activos" },
+        { "nombre": "Seguros Anticipados", "esperado": "Activo", "grupo": "Activo circulante" },
+        { "nombre": "Pagos a cuenta del impuesto a la renta (PPM)", "esperado": "Activo", "grupo": "Activo circulante" },
+        { "nombre": "Clientes", "esperado": "Activo", "grupo": "Activo circulante" },
+        { "nombre": "Deudores", "esperado": "Activo", "grupo": "Activo circulante" },
+        { "nombre": "Inmueble", "esperado": "Activo", "grupo": "Activo fijo" },
+        { "nombre": "Departamento en Viña del Mar", "esperado": "Activo", "grupo": "Activo fijo" },
+        { "nombre": "Gastos de Instalación de Aire Acondicionado", "esperado": "Activo", "grupo": "Otros activos" },
+        { "nombre": "IVA Débito", "esperado": "Pasivo", "grupo": "Pasivo circulante" },
+        { "nombre": "Proveedores", "esperado": "Pasivo", "grupo": "Pasivo circulante" },
+        { "nombre": "Acreedores", "esperado": "Pasivo", "grupo": "Pasivo circulante" },
+        { "nombre": "Documentos por Pagar", "esperado": "Pasivo", "grupo": "Pasivo circulante" },
+        { "nombre": "Préstamos Bancarios a Largo Plazo", "esperado": "Pasivo", "grupo": "Pasivo largo plazo" },
+        { "nombre": "Préstamos Bancarios a Corto Plazo", "esperado": "Pasivo", "grupo": "Pasivo circulante" },
+        { "nombre": "Préstamos Bancarios", "esperado": "Pasivo", "grupo": "Pasivo" },
+        { "nombre": "Capital Social", "esperado": "Pasivo", "grupo": "Patrimonio" },
+        { "nombre": "Cuota Laboral por Pagar", "esperado": "Pasivo", "grupo": "Pasivo circulante" },
+        { "nombre": "Reserva para Prestaciones Laborales", "esperado": "Pasivo", "grupo": "Pasivo / Reservas" },
+        { "nombre": "Sueldos Pendientes de Pago", "esperado": "Pasivo", "grupo": "Pasivo circulante" },
+        { "nombre": "Comisiones Cobradas por Anticipado", "esperado": "Pasivo", "grupo": "Pasivo diferido" },
+        { "nombre": "Alquileres Pagados", "esperado": "Pérdida", "grupo": "Gastos operacionales" },
+        { "nombre": "Compras", "esperado": "Pérdida", "grupo": "Costos de venta" },
+        { "nombre": "Gastos de Compras", "esperado": "Pérdida", "grupo": "Costos de venta" },
+        { "nombre": "Sueldos Pagados", "esperado": "Pérdida", "grupo": "Gastos de personal" },
+        { "nombre": "Bonificaciones Pagadas", "esperado": "Pérdida", "grupo": "Gastos de personal" },
+        { "nombre": "Cuota Laboral Pagada", "esperado": "Pérdida", "grupo": "Gastos de personal" },
+        { "nombre": "Indemnizaciones Pagadas", "esperado": "Pérdida", "grupo": "Gastos de personal" },
+        { "nombre": "Aguinaldos Pagados", "esperado": "Pérdida", "grupo": "Gastos de personal" },
+        { "nombre": "Bono Pagado", "esperado": "Pérdida", "grupo": "Gastos de personal" },
+        { "nombre": "Intereses Gasto", "esperado": "Pérdida", "grupo": "Gastos financieros" },
+        { "nombre": "Devoluciones de Ventas", "esperado": "Pérdida", "grupo": "Resultado pérdida" },
+        { "nombre": "Rebajas de Ventas", "esperado": "Pérdida", "grupo": "Resultado pérdida" },
+        { "nombre": "Gastos Varios", "esperado": "Pérdida", "grupo": "Gastos operacionales" },
+        { "nombre": "Seguros Vencidos", "esperado": "Pérdida", "grupo": "Gastos operacionales" },
+        { "nombre": "Compras Varias", "esperado": "Pérdida", "grupo": "Costos" },
+        { "nombre": "Ventas", "esperado": "Ganancia", "grupo": "Ingresos operacionales" },
+        { "nombre": "Intereses Producto (ganados)", "esperado": "Ganancia", "grupo": "Ingresos financieros" },
+        { "nombre": "Devoluciones de Compra", "esperado": "Ganancia", "grupo": "Resultado ganancia" },
+        { "nombre": "Comisiones Ganadas", "esperado": "Ganancia", "grupo": "Ingresos" }
+      ],
+      "rubrica": [
+        "Clasificación completa de todas las cuentas sin dejar filas vacías",
+        "Clasificación correcta de cuentas de Activo (bienes, derechos y gastos diferidos)",
+        "Clasificación correcta de cuentas de Pasivo y Patrimonio (obligaciones, reservas y capital)",
+        "Clasificación correcta de cuentas de Pérdida (costos, gastos y devoluciones de ventas)",
+        "Clasificación correcta de cuentas de Ganancia (ingresos y devoluciones de compra)"
+      ]
+    },
+    {
+      "id": "C2",
+      "modulo": "contabilidad",
+      "orden": 2,
+      "tipo": "naturaleza",
+      "titulo": "Nivel C2 – Naturaleza de las cuentas",
+      "objetivo": "Identificar si el saldo habitual de cada cuenta contable es Deudor o Acreedor según su clasificación.",
+      "teoria": "En contabilidad de partida doble, las cuentas de Activo y Pérdida aumentan al Debe y tienen saldo Deudor. Las cuentas de Pasivo (incluido Patrimonio) y Ganancia aumentan al Haber y tienen saldo Acreedor.",
+      "enunciado": "Indica para cada cuenta si su naturaleza de saldo habitual es Deudor o Acreedor.",
+      "opcionesClasificacion": ["Deudor", "Acreedor"],
+      "cuentas": [
+        { "nombre": "Caja", "esperado": "Deudor", "grupo": "Activo" },
+        { "nombre": "Bancos", "esperado": "Deudor", "grupo": "Activo" },
+        { "nombre": "IVA Crédito", "esperado": "Deudor", "grupo": "Activo" },
+        { "nombre": "Clientes", "esperado": "Deudor", "grupo": "Activo" },
+        { "nombre": "Mercadería", "esperado": "Deudor", "grupo": "Activo" },
+        { "nombre": "Vehículo de Reparto", "esperado": "Deudor", "grupo": "Activo" },
+        { "nombre": "Pagos a cuenta del impuesto a la renta (PPM)", "esperado": "Deudor", "grupo": "Activo" },
+        { "nombre": "Seguros Anticipados", "esperado": "Deudor", "grupo": "Activo" },
+        { "nombre": "IVA Débito", "esperado": "Acreedor", "grupo": "Pasivo" },
+        { "nombre": "Proveedores", "esperado": "Acreedor", "grupo": "Pasivo" },
+        { "nombre": "Préstamos Bancarios", "esperado": "Acreedor", "grupo": "Pasivo" },
+        { "nombre": "Capital Social", "esperado": "Acreedor", "grupo": "Patrimonio" },
+        { "nombre": "Reserva para Prestaciones Laborales", "esperado": "Acreedor", "grupo": "Pasivo" },
+        { "nombre": "Sueldos Pendientes de Pago", "esperado": "Acreedor", "grupo": "Pasivo" },
+        { "nombre": "Comisiones Cobradas por Anticipado", "esperado": "Acreedor", "grupo": "Pasivo" },
+        { "nombre": "Compras", "esperado": "Deudor", "grupo": "Pérdida" },
+        { "nombre": "Sueldos Pagados", "esperado": "Deudor", "grupo": "Pérdida" },
+        { "nombre": "Alquileres Pagados", "esperado": "Deudor", "grupo": "Pérdida" },
+        { "nombre": "Intereses Gasto", "esperado": "Deudor", "grupo": "Pérdida" },
+        { "nombre": "Devoluciones de Ventas", "esperado": "Deudor", "grupo": "Pérdida" },
+        { "nombre": "Ventas", "esperado": "Acreedor", "grupo": "Ganancia" },
+        { "nombre": "Intereses Producto (ganados)", "esperado": "Acreedor", "grupo": "Ganancia" },
+        { "nombre": "Devoluciones de Compra", "esperado": "Acreedor", "grupo": "Ganancia" },
+        { "nombre": "Comisiones Ganadas", "esperado": "Acreedor", "grupo": "Ganancia" }
+      ],
+      "rubrica": [
+        "Identificación completa sin cuentas sin responder",
+        "Saldo Deudor en cuentas de Activo y Pérdida",
+        "Saldo Acreedor en cuentas de Pasivo, Patrimonio y Ganancia"
+      ]
+    },
+    {
+      "id": "C3",
+      "modulo": "contabilidad",
+      "orden": 3,
+      "tipo": "libro_diario",
+      "titulo": "Nivel C3 – Libro Diario (asientos con IVA)",
+      "objetivo": "Registrar asientos contables en el Libro Diario aplicando correctamente la partida doble y el IVA del 19% en Chile.",
+      "teoria": "En cada asiento del Libro Diario la suma del Debe debe ser igual a la suma del Haber (cuadratura). En Chile el IVA es del 19%: en ventas se registra IVA Débito (Pasivo, al Haber) y en compras afectas se registra IVA Crédito (Activo, al Debe). Los arriendos no amoblados de inmuebles suelen ser exentos de IVA.",
+      "enunciado": "Empresa: Almacén El Triunfo SpA. Registra los siguientes tres hechos económicos de abril en el Libro Diario, incluyendo fecha, cuenta, glosa clara, Debe y Haber:",
+      "hechosEconomicos": [
+        {
+          "fecha": "02/04",
+          "descripcion": "Venta de mercadería al contado por $100.000 neto + IVA (19%)."
+        },
+        {
+          "fecha": "05/04",
+          "descripcion": "Compra de mercadería a crédito a un proveedor por $200.000 neto + IVA (19%)."
+        },
+        {
+          "fecha": "10/04",
+          "descripcion": "Pago del arriendo del local comercial con cheque por $350.000 (exento de IVA)."
+        }
+      ],
+      "asientosEsperados": [
+        {
+          "fecha": "02/04",
+          "descripcion": "Venta al contado con IVA",
+          "lineas": [
+            { "cuentasAceptadas": ["Caja"], "debe": 119000, "haber": 0 },
+            { "cuentasAceptadas": ["Ventas"], "debe": 0, "haber": 100000 },
+            { "cuentasAceptadas": ["IVA Débito", "IVA Debito"], "debe": 0, "haber": 19000 }
+          ]
+        },
+        {
+          "fecha": "05/04",
+          "descripcion": "Compra a crédito con IVA",
+          "lineas": [
+            { "cuentasAceptadas": ["Compras", "Mercadería", "Mercaderia"], "debe": 200000, "haber": 0 },
+            { "cuentasAceptadas": ["IVA Crédito", "IVA Credito"], "debe": 38000, "haber": 0 },
+            { "cuentasAceptadas": ["Proveedores"], "debe": 0, "haber": 238000 }
+          ]
+        },
+        {
+          "fecha": "10/04",
+          "descripcion": "Pago arriendo con cheque exento",
+          "lineas": [
+            { "cuentasAceptadas": ["Alquileres Pagados", "Arriendos Pagados"], "debe": 350000, "haber": 0 },
+            { "cuentasAceptadas": ["Bancos", "Banco"], "debe": 0, "haber": 350000 }
+          ]
+        }
+      ],
+      "rubrica": [
+        "Cuadratura contable: Total Debe igual a Total Haber sin filas incompletas",
+        "Cálculo correcto del IVA 19% (IVA Débito en venta e IVA Crédito en compra) y trato exento del arriendo",
+        "Selección correcta de cuentas contables y ubicación en Debe o Haber para los 3 asientos",
+        "Glosas claras y descriptivas para cada operación registrada"
+      ]
+    },
+    {
+      "id": "C4",
+      "modulo": "contabilidad",
+      "orden": 4,
+      "tipo": "remuneraciones",
+      "titulo": "Nivel C4 – Remuneraciones: descuentos previsionales (AFP)",
+      "objetivo": "Calcular el descuento previsional de AFP por trabajador y determinar el total a pagar a cada institución previsional.",
+      "teoria": "En Chile, el descuento legal de AFP corresponde al 10% de cotización obligatoria más la comisión de cada administradora sobre la remuneración imponible. Al cierre de mes, la empresa retiene estos montos al trabajador y luego entera el total agrupado por cada AFP a través de Previred.",
+      "enunciado": "A partir de la nómina de trabajadores y la tabla de tasas AFP del ejercicio, calcula para cada persona: (1) el porcentaje de AFP correspondiente, (2) el monto a descontar en CLP y (3) el total a pagar por cada AFP.",
+      "tasasAfp": [
+        { "afp": "Modelo", "tasa": 10.58 },
+        { "afp": "Habitat", "tasa": 11.27 },
+        { "afp": "Provida", "tasa": 11.45 }
+      ],
+      "trabajadores": [
+        { "nombre": "Carla Romero", "cargo": "Gerente General", "sueldoBase": 2500000, "afp": "Habitat", "tasaEsperada": 11.27, "descuentoEsperado": 281750 },
+        { "nombre": "Mariela Campos", "cargo": "Administradora", "sueldoBase": 2000000, "afp": "Modelo", "tasaEsperada": 10.58, "descuentoEsperado": 211600 },
+        { "nombre": "Raúl Molina", "cargo": "Jefe de RRHH", "sueldoBase": 1800000, "afp": "Provida", "tasaEsperada": 11.45, "descuentoEsperado": 206100 },
+        { "nombre": "Jorge García", "cargo": "Contador", "sueldoBase": 1600000, "afp": "Habitat", "tasaEsperada": 11.27, "descuentoEsperado": 180320 },
+        { "nombre": "Carmen Pizarro", "cargo": "Gerente de Operaciones", "sueldoBase": 1300000, "afp": "Habitat", "tasaEsperada": 11.27, "descuentoEsperado": 146510 },
+        { "nombre": "Janet Cárdenas", "cargo": "Asistente Contable", "sueldoBase": 1200000, "afp": "Modelo", "tasaEsperada": 10.58, "descuentoEsperado": 126960 }
+      ],
+      "totalesAfpEsperados": {
+        "Modelo": 338560,
+        "Habitat": 608580,
+        "Provida": 206100
+      },
+      "rubrica": [
+        "Asignación correcta del porcentaje de cotización según la AFP de cada trabajador",
+        "Cálculo exacto del monto a descontar (Sueldo Base × % AFP) para los 6 trabajadores",
+        "Consolidación correcta del total a pagar por cada AFP (Modelo, Habitat y Provida)"
+      ]
+    },
+    {
+      "id": "E1",
+      "modulo": "excel",
+      "orden": 1,
+      "tipo": "excel_hoja",
+      "titulo": "Nivel E1 – Autosuma",
+      "objetivo": "Calcular totales por mes y por producto usando la función SUMA (o Autosuma) sin ingresar totales manualmente.",
+      "teoria": "La función =SUMA(rango) suma rápidamente todos los valores numéricos de una fila o columna (por ejemplo, =SUMA(B2:F2)). Usar fórmulas en lugar de escribir el resultado a mano garantiza que los totales se actualicen automáticamente si cambia algún dato.",
+      "enunciado": "Tienes el registro anual de ventas (Enero a Diciembre) de cinco productos. Calcula el Total Mensual en la columna G (G2:G13), el Total por Producto en la fila 14 (B14:F14) y el Total General en G14 utilizando únicamente fórmulas con SUMA.",
+      "funcionesRequeridas": ["SUMA", "SUM"],
+      "excelSpec": {
+        "sheetName": "Ventas_Anuales",
+        "headers": ["Mes", "Producto 1", "Producto 2", "Producto 3", "Producto 4", "Producto 5", "Total Mes"],
+        "rows": [
+          ["Enero", 590, 1500, 6500, 7800, 5600, ""],
+          ["Febrero", 600, 2500, 3800, 5600, 7500, ""],
+          ["Marzo", 750, 750, 4500, 2345, 8560, ""],
+          ["Abril", 500, 1200, 7500, 8700, 7600, ""],
+          ["Mayo", 850, 4500, 9500, 8900, 9500, ""],
+          ["Junio", 950, 3500, 1200, 1200, 19000, ""],
+          ["Julio", 550, 8500, 2700, 5400, 25000, ""],
+          ["Agosto", 736, 67000, 6500, 6500, 6500, ""],
+          ["Septiembre", 650, 1500, 7800, 3200, 4500, ""],
+          ["Octubre", 850, 670, 5500, 8900, 3500, ""],
+          ["Noviembre", 650, 3500, 5600, 10000, 6700, ""],
+          ["Diciembre", 890, 3200, 3200, 12000, 3500, ""],
+          ["Total Producto", "", "", "", "", "", ""]
+        ],
+        "targetCells": [
+          { "cell": "G2", "expected": 21990, "requireFormula": true, "requiredFunctions": ["SUMA", "SUM"], "label": "Total Enero" },
+          { "cell": "G3", "expected": 20000, "requireFormula": true, "requiredFunctions": ["SUMA", "SUM"], "label": "Total Febrero" },
+          { "cell": "G4", "expected": 16905, "requireFormula": true, "requiredFunctions": ["SUMA", "SUM"], "label": "Total Marzo" },
+          { "cell": "G5", "expected": 25500, "requireFormula": true, "requiredFunctions": ["SUMA", "SUM"], "label": "Total Abril" },
+          { "cell": "G6", "expected": 33250, "requireFormula": true, "requiredFunctions": ["SUMA", "SUM"], "label": "Total Mayo" },
+          { "cell": "G7", "expected": 25850, "requireFormula": true, "requiredFunctions": ["SUMA", "SUM"], "label": "Total Junio" },
+          { "cell": "G8", "expected": 42150, "requireFormula": true, "requiredFunctions": ["SUMA", "SUM"], "label": "Total Julio" },
+          { "cell": "G9", "expected": 87236, "requireFormula": true, "requiredFunctions": ["SUMA", "SUM"], "label": "Total Agosto" },
+          { "cell": "G10", "expected": 17650, "requireFormula": true, "requiredFunctions": ["SUMA", "SUM"], "label": "Total Septiembre" },
+          { "cell": "G11", "expected": 19420, "requireFormula": true, "requiredFunctions": ["SUMA", "SUM"], "label": "Total Octubre" },
+          { "cell": "G12", "expected": 26450, "requireFormula": true, "requiredFunctions": ["SUMA", "SUM"], "label": "Total Noviembre" },
+          { "cell": "G13", "expected": 22790, "requireFormula": true, "requiredFunctions": ["SUMA", "SUM"], "label": "Total Diciembre" },
+          { "cell": "B14", "expected": 8566, "requireFormula": true, "requiredFunctions": ["SUMA", "SUM"], "label": "Total Producto 1" },
+          { "cell": "C14", "expected": 98320, "requireFormula": true, "requiredFunctions": ["SUMA", "SUM"], "label": "Total Producto 2" },
+          { "cell": "D14", "expected": 64300, "requireFormula": true, "requiredFunctions": ["SUMA", "SUM"], "label": "Total Producto 3" },
+          { "cell": "E14", "expected": 80545, "requireFormula": true, "requiredFunctions": ["SUMA", "SUM"], "label": "Total Producto 4" },
+          { "cell": "F14", "expected": 107460, "requireFormula": true, "requiredFunctions": ["SUMA", "SUM"], "label": "Total Producto 5" },
+          { "cell": "G14", "expected": 359191, "requireFormula": true, "requiredFunctions": ["SUMA", "SUM"], "label": "Total General" }
+        ]
+      },
+      "rubrica": [
+        "Uso de fórmula SUMA en los totales mensuales (G2:G13) sin números escritos a mano",
+        "Uso de fórmula SUMA en los totales por producto (B14:F14)",
+        "Cálculo correcto del Total General en G14 con fórmula SUMA"
+      ]
+    },
+    {
+      "id": "E2",
+      "modulo": "excel",
+      "orden": 2,
+      "tipo": "excel_hoja",
+      "titulo": "Nivel E2 – Cálculo de IVA (19%)",
+      "objetivo": "Aplicar fórmulas aritméticas en Excel para calcular IVA (19%), valor Bruto y despejar el valor Neto a partir de un Bruto.",
+      "teoria": "En Chile el IVA es del 19%. Para obtener el impuesto desde el valor Neto se calcula: IVA = Neto × 19% (o Neto × 0,19). El valor Bruto es: Bruto = Neto + IVA. Inversamente, si solo conoces el precio Bruto, puedes obtener el Neto dividiendo por 1,19 (Neto = Bruto / 1,19).",
+      "enunciado": "Completa la tabla usando fórmulas en Excel: calcula el IVA (19%) en C2:C11 y el Bruto en D2:D11 para los 10 montos Netos. Además, en la fila 13 (desafío extra), dado el precio Bruto de $119.000 en D13, calcula el Neto en B13 (=D13/1,19) y el IVA en C13.",
+      "funcionesRequeridas": [],
+      "excelSpec": {
+        "sheetName": "Calculo_IVA",
+        "headers": ["Ítem", "Neto (CLP)", "IVA (19%)", "Bruto (CLP)"],
+        "rows": [
+          ["Factura 1", 1000, "", ""],
+          ["Factura 2", 2500, "", ""],
+          ["Factura 3", 3990, "", ""],
+          ["Factura 4", 5000, "", ""],
+          ["Factura 5", 7890, "", ""],
+          ["Factura 6", 12000, "", ""],
+          ["Factura 7", 15450, "", ""],
+          ["Factura 8", 20000, "", ""],
+          ["Factura 9", 34990, "", ""],
+          ["Factura 10", 50000, "", ""],
+          ["", "", "", ""],
+          ["Extra (desde Bruto)", "", "", 119000]
+        ],
+        "targetCells": [
+          { "cell": "C2", "expected": 190, "requireFormula": true, "label": "IVA Factura 1" },
+          { "cell": "D2", "expected": 1190, "requireFormula": true, "label": "Bruto Factura 1" },
+          { "cell": "C3", "expected": 475, "requireFormula": true, "label": "IVA Factura 2" },
+          { "cell": "D3", "expected": 2975, "requireFormula": true, "label": "Bruto Factura 2" },
+          { "cell": "C4", "expected": 758.1, "requireFormula": true, "label": "IVA Factura 3" },
+          { "cell": "D4", "expected": 4748.1, "requireFormula": true, "label": "Bruto Factura 3" },
+          { "cell": "C5", "expected": 950, "requireFormula": true, "label": "IVA Factura 4" },
+          { "cell": "D5", "expected": 5950, "requireFormula": true, "label": "Bruto Factura 4" },
+          { "cell": "C6", "expected": 1499.1, "requireFormula": true, "label": "IVA Factura 5" },
+          { "cell": "D6", "expected": 9389.1, "requireFormula": true, "label": "Bruto Factura 5" },
+          { "cell": "C7", "expected": 2280, "requireFormula": true, "label": "IVA Factura 6" },
+          { "cell": "D7", "expected": 14280, "requireFormula": true, "label": "Bruto Factura 6" },
+          { "cell": "C8", "expected": 2935.5, "requireFormula": true, "label": "IVA Factura 7" },
+          { "cell": "D8", "expected": 18385.5, "requireFormula": true, "label": "Bruto Factura 7" },
+          { "cell": "C9", "expected": 3800, "requireFormula": true, "label": "IVA Factura 8" },
+          { "cell": "D9", "expected": 23800, "requireFormula": true, "label": "Bruto Factura 8" },
+          { "cell": "C10", "expected": 6648.1, "requireFormula": true, "label": "IVA Factura 9" },
+          { "cell": "D10", "expected": 41638.1, "requireFormula": true, "label": "Bruto Factura 9" },
+          { "cell": "C11", "expected": 9500, "requireFormula": true, "label": "IVA Factura 10" },
+          { "cell": "D11", "expected": 59500, "requireFormula": true, "label": "Bruto Factura 10" },
+          { "cell": "B13", "expected": 100000, "requireFormula": true, "label": "Neto despejado desde Bruto" },
+          { "cell": "C13", "expected": 19000, "requireFormula": true, "label": "IVA del precio Bruto" }
+        ]
+      },
+      "rubrica": [
+        "Cálculo del IVA (19%) con fórmulas dinámicas en C2:C11",
+        "Cálculo del valor Bruto (Neto + IVA) con fórmulas en D2:D11",
+        "Despeje correcto del Neto (Bruto / 1,19) e IVA en la fila extra (B13 y C13)"
+      ]
+    },
+    {
+      "id": "E3",
+      "modulo": "excel",
+      "orden": 3,
+      "tipo": "excel_hoja",
+      "titulo": "Nivel E3 – CONTAR, CONTARA y CONTAR.BLANCO",
+      "objetivo": "Distinguir cuándo aplicar CONTAR, CONTARA y CONTAR.BLANCO sobre una nómina con datos faltantes y mezcla de texto y números.",
+      "teoria": "CONTAR(rango) cuenta únicamente celdas que contienen números. CONTARA(rango) cuenta todas las celdas no vacías (textos, números o códigos). CONTAR.BLANCO(rango) cuenta cuántas celdas están completamente vacías dentro de un rango.",
+      "enunciado": "Revisa la nómina de personal de Distribuidora Pacífico Ltda. (filas 2 a 11) y responde en B14:B16 usando las funciones CONTAR, CONTARA y CONTAR.BLANCO según corresponda.",
+      "funcionesRequeridas": ["CONTAR", "COUNT", "CONTARA", "COUNTA", "CONTAR.BLANCO", "COUNTBLANK"],
+      "excelSpec": {
+        "sheetName": "Nomina_Conteo",
+        "headers": ["Trabajador", "Sucursal", "Edad", "Bono CLP", "Correo registrado"],
+        "rows": [
+          ["Camila Rojas", "Santiago", 29, 85000, "crojas@pacifico.cl"],
+          ["Matías Paredes", "Valparaíso", 34, "", "mparedes@pacifico.cl"],
+          ["Fernanda Soto", "Concepción", "", 95000, ""],
+          ["Diego Fuentes", "Santiago", 41, "Pendiente", "dfuentes@pacifico.cl"],
+          ["Valentina Muñoz", "La Serena", 27, 70000, "vmunoz@pacifico.cl"],
+          ["Sebastián Vera", "", 38, 110000, "svera@pacifico.cl"],
+          ["Constanza Silva", "Temuco", "", "", "csilva@pacifico.cl"],
+          ["Ignacio Bravo", "Santiago", 31, 90000, ""],
+          ["Antonia Castro", "Antofagasta", 25, "Sin bono", "acastro@pacifico.cl"],
+          ["Cristóbal Díaz", "Concepción", 45, 120000, "cdiaz@pacifico.cl"],
+          ["", "", "", "", ""],
+          ["Pregunta", "Respuesta (fórmula)", "", "", ""],
+          ["¿Cuántos bonos tienen monto numérico en D2:D11? (CONTAR)", "", "", "", ""],
+          ["¿Cuántas celdas tienen algún dato en D2:D11? (CONTARA)", "", "", "", ""],
+          ["¿Cuántas celdas están vacías en el rango A2:E11? (CONTAR.BLANCO)", "", "", "", ""]
+        ],
+        "targetCells": [
+          { "cell": "B14", "expected": 6, "requireFormula": true, "requiredFunctions": ["CONTAR", "COUNT"], "label": "Bonos con valor numérico (CONTAR)" },
+          { "cell": "B15", "expected": 8, "requireFormula": true, "requiredFunctions": ["CONTARA", "COUNTA"], "label": "Celdas no vacías en Bono (CONTARA)" },
+          { "cell": "B16", "expected": 7, "requireFormula": true, "requiredFunctions": ["CONTAR.BLANCO", "COUNTBLANK"], "label": "Celdas vacías en A2:E11 (CONTAR.BLANCO)" }
+        ]
+      },
+      "rubrica": [
+        "Uso correcto de CONTAR para identificar solo valores numéricos (B14)",
+        "Uso correcto de CONTARA para contar celdas con texto o número (B15)",
+        "Uso correcto de CONTAR.BLANCO para detectar datos faltantes en la nómina (B16)"
+      ]
+    },
+    {
+      "id": "E4",
+      "modulo": "excel",
+      "orden": 4,
+      "tipo": "excel_hoja",
+      "titulo": "Nivel E4 – SUMAR.SI (ventas de discos)",
+      "objetivo": "Aplicar SUMAR.SI seleccionando correctamente el rango de criterio y el rango de suma (Cantidad vs Total en dinero).",
+      "teoria": "La sintaxis es =SUMAR.SI(rango; criterio; rango_suma). El primer argumento es la columna donde Excel busca el criterio (por ejemplo, Intérprete o Género); el segundo es el texto o valor a buscar; y el tercero es la columna numérica que deseas sumar (Cantidad o Total).",
+      "enunciado": "Primero completa la columna Total (F2:F10) multiplicando Cantidad × Costo (=D2*E2). Luego responde las 9 preguntas en la columna B (B13:B21) usando obligatoriamente la función SUMAR.SI.",
+      "funcionesRequeridas": ["SUMAR.SI", "SUMIF"],
+      "excelSpec": {
+        "sheetName": "Ventas_Discos",
+        "headers": ["Intérprete", "Álbum", "Género", "Cantidad", "Costo", "Total"],
+        "rows": [
+          ["Shakira", "Pies Descalzos", "Pop", 10, 20000, ""],
+          ["Aventura", "Bachatas Románticas", "Bachata", 10, 15000, ""],
+          ["Daddy Yankee", "Talento de Barrio", "Reggaetón", 12, 16000, ""],
+          ["Don Omar", "Idon", "Reggaetón", 14, 10000, ""],
+          ["Shakira", "¿Dónde están los ladrones?", "Pop", 20, 25000, ""],
+          ["Pitbull", "Pitbull", "Reggaetón", 8, 10000, ""],
+          ["Calle 13", "7 Calle 13", "Cumbia", 9, 12000, ""],
+          ["Alejandro Sanz", "Más", "Baladas", 20, 16000, ""],
+          ["Alejandro Sanz", "El alma al aire", "Baladas", 25, 20000, ""],
+          ["", "", "", "", "", ""],
+          ["Pregunta", "Respuesta (SUMAR.SI)", "", "", "", ""],
+          ["¿Cuántos discos vendió Shakira?", "", "", "", "", ""],
+          ["¿Cuánto dinero vendió Shakira?", "", "", "", "", ""],
+          ["¿Cuántos discos vendió Alejandro Sanz?", "", "", "", "", ""],
+          ["¿Cuánto dinero vendió Alejandro Sanz?", "", "", "", "", ""],
+          ["¿Cuántos discos de Reggaetón en total?", "", "", "", "", ""],
+          ["¿Cuánto dinero vendió el género Pop?", "", "", "", "", ""],
+          ["¿Cuánto dinero ganó Daddy Yankee?", "", "", "", "", ""],
+          ["¿Cuántas copias vendió \"El alma al aire\"?", "", "", "", "", ""],
+          ["¿Cuánto dinero ganó Don Omar?", "", "", "", "", ""]
+        ],
+        "targetCells": [
+          { "cell": "F2", "expected": 200000, "requireFormula": true, "label": "Total fila 2" },
+          { "cell": "F3", "expected": 150000, "requireFormula": true, "label": "Total fila 3" },
+          { "cell": "F4", "expected": 192000, "requireFormula": true, "label": "Total fila 4" },
+          { "cell": "F5", "expected": 140000, "requireFormula": true, "label": "Total fila 5" },
+          { "cell": "F6", "expected": 500000, "requireFormula": true, "label": "Total fila 6" },
+          { "cell": "F7", "expected": 80000, "requireFormula": true, "label": "Total fila 7" },
+          { "cell": "F8", "expected": 108000, "requireFormula": true, "label": "Total fila 8" },
+          { "cell": "F9", "expected": 320000, "requireFormula": true, "label": "Total fila 9" },
+          { "cell": "F10", "expected": 500000, "requireFormula": true, "label": "Total fila 10" },
+          { "cell": "B13", "expected": 30, "requireFormula": true, "requiredFunctions": ["SUMAR.SI", "SUMIF"], "label": "Discos vendidos por Shakira" },
+          { "cell": "B14", "expected": 700000, "requireFormula": true, "requiredFunctions": ["SUMAR.SI", "SUMIF"], "label": "Dinero vendido por Shakira" },
+          { "cell": "B15", "expected": 45, "requireFormula": true, "requiredFunctions": ["SUMAR.SI", "SUMIF"], "label": "Discos vendidos por Alejandro Sanz" },
+          { "cell": "B16", "expected": 820000, "requireFormula": true, "requiredFunctions": ["SUMAR.SI", "SUMIF"], "label": "Dinero vendido por Alejandro Sanz" },
+          { "cell": "B17", "expected": 34, "requireFormula": true, "requiredFunctions": ["SUMAR.SI", "SUMIF"], "label": "Discos de Reggaetón" },
+          { "cell": "B18", "expected": 700000, "requireFormula": true, "requiredFunctions": ["SUMAR.SI", "SUMIF"], "label": "Dinero del género Pop" },
+          { "cell": "B19", "expected": 192000, "requireFormula": true, "requiredFunctions": ["SUMAR.SI", "SUMIF"], "label": "Dinero ganado por Daddy Yankee" },
+          { "cell": "B20", "expected": 25, "requireFormula": true, "requiredFunctions": ["SUMAR.SI", "SUMIF"], "label": "Copias de El alma al aire" },
+          { "cell": "B21", "expected": 140000, "requireFormula": true, "requiredFunctions": ["SUMAR.SI", "SUMIF"], "label": "Dinero ganado por Don Omar" }
+        ]
+      },
+      "rubrica": [
+        "Cálculo de la columna Total (F2:F10) usando fórmula Cantidad × Costo",
+        "Uso de SUMAR.SI con el rango_suma correcto para preguntas de cantidad de discos",
+        "Uso de SUMAR.SI con el rango_suma correcto para preguntas de dinero vendido",
+        "Criterios bien escritos por intérprete, género y álbum en las 9 consultas"
+      ]
+    },
+    {
+      "id": "E5",
+      "modulo": "excel",
+      "orden": 5,
+      "tipo": "excel_hoja",
+      "titulo": "Nivel E5 – CONTAR.SI.CONJUNTO (planilla de remuneraciones)",
+      "objetivo": "Contar registros que cumplen uno o múltiples criterios simultáneos usando CONTAR.SI.CONJUNTO.",
+      "teoria": "CONTAR.SI.CONJUNTO(rango1; criterio1; rango2; criterio2; ...) cuenta filas que cumplen TODAS las condiciones indicadas a la vez. Los operadores de comparación van entre comillas, por ejemplo \">=1300\" o \">5\".",
+      "enunciado": "Analiza la planilla de remuneraciones (filas 2 a 11) y responde las 4 consultas en B14:B17 utilizando CONTAR.SI.CONJUNTO (o CONTAR.SI en consultas de una condición).",
+      "funcionesRequeridas": ["CONTAR.SI.CONJUNTO", "COUNTIFS", "CONTAR.SI", "COUNTIF"],
+      "excelSpec": {
+        "sheetName": "Planilla_Remuneraciones",
+        "headers": ["Nombre", "Años de servicio", "Cargo", "Hijos", "Salud", "Líquido"],
+        "rows": [
+          ["Peres Justiniano Carlos", 19, "Secretaria", 2, "Isapre", 1600],
+          ["Castro Pozo José", 20, "Secretaria", 0, "Fonasa", 1500],
+          ["Lulapi Matta Yordan", 19, "Abogado", 4, "Isapre", 1200],
+          ["Sandoval Vara Esmit", 26, "Vigilante", 5, "Isapre", 1500],
+          ["Cerda Vidal Josselyn", 30, "Abogado", 4, "Fonasa", 1200],
+          ["Vela de la Cruz Jack", 14, "Vigilante", 5, "Fonasa", 1200],
+          ["Ibérico Herrera Héctor", 19, "Vigilante", 0, "Fonasa", 1600],
+          ["Sánchez Aguirre Roland", 21, "Abogado", 3, "Isapre", 1500],
+          ["Díaz Camones Luis", 17, "Secretaria", 2, "Isapre", 1500],
+          ["Eguía Saldarriaga Mishelle", 19, "Vigilante", 5, "Isapre", 1200],
+          ["", "", "", "", "", ""],
+          ["Consulta", "Resultado (fórmula)", "", "", "", ""],
+          ["¿Cuántos vigilantes trabajan en la empresa?", "", "", "", "", ""],
+          ["¿Cuántas secretarias pertenecen a Fonasa?", "", "", "", "", ""],
+          ["¿Cuántos trabajadores ganan un líquido >= 1300?", "", "", "", "", ""],
+          ["¿Cuántos abogados tienen >5 años, >2 hijos, líquido >1400 y están en Isapre?", "", "", "", "", ""]
+        ],
+        "targetCells": [
+          { "cell": "B14", "expected": 4, "requireFormula": true, "requiredFunctions": ["CONTAR.SI.CONJUNTO", "COUNTIFS", "CONTAR.SI", "COUNTIF"], "label": "Total vigilantes" },
+          { "cell": "B15", "expected": 1, "requireFormula": true, "requiredFunctions": ["CONTAR.SI.CONJUNTO", "COUNTIFS"], "label": "Secretarias en Fonasa" },
+          { "cell": "B16", "expected": 6, "requireFormula": true, "requiredFunctions": ["CONTAR.SI.CONJUNTO", "COUNTIFS", "CONTAR.SI", "COUNTIF"], "label": "Trabajadores con líquido >= 1300" },
+          { "cell": "B17", "expected": 1, "requireFormula": true, "requiredFunctions": ["CONTAR.SI.CONJUNTO", "COUNTIFS"], "label": "Abogados con 5 condiciones simultáneas" }
+        ]
+      },
+      "rubrica": [
+        "Conteo correcto con criterio simple (vigilantes y líquido >= 1300)",
+        "Uso correcto de CONTAR.SI.CONJUNTO para múltiples criterios (secretarias en Fonasa)",
+        "Aplicación correcta de 5 condiciones simultáneas en B17 con operadores > y texto exacto"
+      ]
+    },
+    {
+      "id": "E6",
+      "modulo": "excel",
+      "orden": 6,
+      "tipo": "excel_hoja",
+      "titulo": "Nivel E6 – Función SI y SI anidado",
+      "objetivo": "Aplicar SI anidado para traducir códigos de estado civil y usar SI con referencias a porcentajes para calcular precios de venta.",
+      "teoria": "La función =SI(prueba_lógica; valor_si_verdadero; valor_si_falso) evalúa una condición. Cuando hay más de dos opciones, puedes anidar otro SI dentro del argumento falso. Al trabajar con porcentajes en celdas de referencia (ej. $F$2 y $F$3), fíjalas con $ para poder arrastrar la fórmula.",
+      "enunciado": "Parte A (filas 2 a 5): convierte cada código en B2:B5 a texto completo (C→CASADO, D→DIVORCIADO, S→SOLTERO, V→VIUDO) usando SI anidado en C2:C5. Parte B (filas 9 a 15): usando las tasas en F2 (Recargo tarjeta 10%) y F3 (Descuento contado 5%), calcula el Precio de Venta final en D9:D15 con la función SI referenciando esas celdas.",
+      "funcionesRequeridas": ["SI", "IF"],
+      "excelSpec": {
+        "sheetName": "Funcion_SI",
+        "headers": ["Código", "Letra", "Estado Civil (SI anidado)", "Precio Venta", "Parámetro", "Tasa"],
+        "rows": [
+          ["Persona 1", "C", "", "", "Recargo tarjeta", 0.1],
+          ["Persona 2", "D", "", "", "Descuento contado", 0.05],
+          ["Persona 3", "S", "", "", "", ""],
+          ["Persona 4", "V", "", "", "", ""],
+          ["", "", "", "", "", ""],
+          ["", "", "", "", "", ""],
+          ["Artículo", "Precio Base", "Forma de pago", "Precio Venta (SI)", "", ""],
+          ["A1", 7800, "contado", "", "", ""],
+          ["A2", 5600, "contado", "", "", ""],
+          ["A3", 4500, "contado", "", "", ""],
+          ["A4", 3600, "tarjeta", "", "", ""],
+          ["A5", 4850, "tarjeta", "", "", ""],
+          ["A6", 6800, "tarjeta", "", "", ""],
+          ["A7", 4700, "contado", "", "", ""]
+        ],
+        "targetCells": [
+          { "cell": "C2", "expected": "CASADO", "requireFormula": true, "requiredFunctions": ["SI", "IF"], "label": "Estado civil C" },
+          { "cell": "C3", "expected": "DIVORCIADO", "requireFormula": true, "requiredFunctions": ["SI", "IF"], "label": "Estado civil D" },
+          { "cell": "C4", "expected": "SOLTERO", "requireFormula": true, "requiredFunctions": ["SI", "IF"], "label": "Estado civil S" },
+          { "cell": "C5", "expected": "VIUDO", "requireFormula": true, "requiredFunctions": ["SI", "IF"], "label": "Estado civil V" },
+          { "cell": "D9", "expected": 7410, "requireFormula": true, "requiredFunctions": ["SI", "IF"], "requireCellRef": ["F2", "F3"], "label": "Precio Venta A1 (contado)" },
+          { "cell": "D10", "expected": 5320, "requireFormula": true, "requiredFunctions": ["SI", "IF"], "requireCellRef": ["F2", "F3"], "label": "Precio Venta A2 (contado)" },
+          { "cell": "D11", "expected": 4275, "requireFormula": true, "requiredFunctions": ["SI", "IF"], "requireCellRef": ["F2", "F3"], "label": "Precio Venta A3 (contado)" },
+          { "cell": "D12", "expected": 3960, "requireFormula": true, "requiredFunctions": ["SI", "IF"], "requireCellRef": ["F2", "F3"], "label": "Precio Venta A4 (tarjeta)" },
+          { "cell": "D13", "expected": 5335, "requireFormula": true, "requiredFunctions": ["SI", "IF"], "requireCellRef": ["F2", "F3"], "label": "Precio Venta A5 (tarjeta)" },
+          { "cell": "D14", "expected": 7480, "requireFormula": true, "requiredFunctions": ["SI", "IF"], "requireCellRef": ["F2", "F3"], "label": "Precio Venta A6 (tarjeta)" },
+          { "cell": "D15", "expected": 4465, "requireFormula": true, "requiredFunctions": ["SI", "IF"], "requireCellRef": ["F2", "F3"], "label": "Precio Venta A7 (contado)" }
+        ]
+      },
+      "rubrica": [
+        "Traducción correcta de C, D, S y V con SI anidado en C2:C5",
+        "Cálculo del precio final de venta (no solo el monto del descuento/recargo) en D9:D15",
+        "Uso de la función SI referenciando las celdas de tasa F2 y F3 (idealmente con $ absolutos)"
+      ]
+    },
+    {
+      "id": "E7",
+      "modulo": "excel",
+      "orden": 7,
+      "tipo": "excel_hoja",
+      "titulo": "Nivel E7 – SI anidado + SUMAR.SI (descuentos AFP)",
+      "objetivo": "Combinar SI anidado y SUMAR.SI para liquidar descuentos previsionales AFP y resumir los montos a pagar por institución.",
+      "teoria": "Puedes usar SI anidado para traer la tasa de AFP de cada trabajador desde la tabla de referencia (G2:H4), multiplicar Sueldo Base × % AFP para el descuento, y luego aplicar SUMAR.SI tomando como criterio el nombre de la AFP (no el porcentaje, ya que dos AFP podrían coincidir en tasa).",
+      "enunciado": "Con la tabla de referencia en G2:H4 (Modelo 10,58%, Habitat 11,27%, Provida 11,45%): (1) calcula el % AFP en E2:E7 usando SI anidado, (2) calcula el Monto Descuento en F2:F7 (=C2*E2), y (3) calcula el Total a pagar por cada AFP en B10:B12 usando SUMAR.SI por nombre de AFP.",
+      "funcionesRequeridas": ["SI", "IF", "SUMAR.SI", "SUMIF"],
+      "excelSpec": {
+        "sheetName": "Descuentos_AFP",
+        "headers": ["Nombre", "Cargo", "Sueldo Base", "AFP", "% AFP (SI)", "Descuento AFP", "Ref AFP", "Tasa"],
+        "rows": [
+          ["Carla Romero", "Gerente General", 2500000, "Habitat", "", "", "Modelo", 0.1058],
+          ["Mariela Campos", "Administradora", 2000000, "Modelo", "", "", "Habitat", 0.1127],
+          ["Raúl Molina", "Jefe de RRHH", 1800000, "Provida", "", "", "Provida", 0.1145],
+          ["Jorge García", "Contador", 1600000, "Habitat", "", "", "", ""],
+          ["Carmen Pizarro", "Gerente de Operaciones", 1300000, "Habitat", "", "", "", ""],
+          ["Janet Cárdenas", "Asistente Contable", 1200000, "Modelo", "", "", "", ""],
+          ["", "", "", "", "", "", "", ""],
+          ["Resumen por AFP", "Total a Pagar (SUMAR.SI)", "", "", "", "", "", ""],
+          ["Modelo", "", "", "", "", "", "", ""],
+          ["Habitat", "", "", "", "", "", "", ""],
+          ["Provida", "", "", "", "", "", "", ""]
+        ],
+        "targetCells": [
+          { "cell": "E2", "expected": 0.1127, "tolerance": 0.0005, "requireFormula": true, "requiredFunctions": ["SI", "IF"], "label": "% AFP Carla Romero" },
+          { "cell": "E3", "expected": 0.1058, "tolerance": 0.0005, "requireFormula": true, "requiredFunctions": ["SI", "IF"], "label": "% AFP Mariela Campos" },
+          { "cell": "E4", "expected": 0.1145, "tolerance": 0.0005, "requireFormula": true, "requiredFunctions": ["SI", "IF"], "label": "% AFP Raúl Molina" },
+          { "cell": "E5", "expected": 0.1127, "tolerance": 0.0005, "requireFormula": true, "requiredFunctions": ["SI", "IF"], "label": "% AFP Jorge García" },
+          { "cell": "E6", "expected": 0.1127, "tolerance": 0.0005, "requireFormula": true, "requiredFunctions": ["SI", "IF"], "label": "% AFP Carmen Pizarro" },
+          { "cell": "E7", "expected": 0.1058, "tolerance": 0.0005, "requireFormula": true, "requiredFunctions": ["SI", "IF"], "label": "% AFP Janet Cárdenas" },
+          { "cell": "F2", "expected": 281750, "requireFormula": true, "label": "Descuento Carla Romero" },
+          { "cell": "F3", "expected": 211600, "requireFormula": true, "label": "Descuento Mariela Campos" },
+          { "cell": "F4", "expected": 206100, "requireFormula": true, "label": "Descuento Raúl Molina" },
+          { "cell": "F5", "expected": 180320, "requireFormula": true, "label": "Descuento Jorge García" },
+          { "cell": "F6", "expected": 146510, "requireFormula": true, "label": "Descuento Carmen Pizarro" },
+          { "cell": "F7", "expected": 126960, "requireFormula": true, "label": "Descuento Janet Cárdenas" },
+          { "cell": "B10", "expected": 338560, "requireFormula": true, "requiredFunctions": ["SUMAR.SI", "SUMIF"], "label": "Total AFP Modelo" },
+          { "cell": "B11", "expected": 608580, "requireFormula": true, "requiredFunctions": ["SUMAR.SI", "SUMIF"], "label": "Total AFP Habitat" },
+          { "cell": "B12", "expected": 206100, "requireFormula": true, "requiredFunctions": ["SUMAR.SI", "SUMIF"], "label": "Total AFP Provida" }
+        ]
+      },
+      "rubrica": [
+        "Obtención del % de AFP en E2:E7 mediante SI anidado referenciando la tabla",
+        "Cálculo del descuento individual (Sueldo Base × %) en F2:F7",
+        "Consolidación de totales por AFP en B10:B12 usando SUMAR.SI por nombre de AFP (columna D)"
+      ]
+    },
+    {
+      "id": "E8",
+      "modulo": "excel",
+      "orden": 8,
+      "tipo": "excel_hoja",
+      "titulo": "Nivel E8 – BUSCARV (ficha de búsqueda)",
+      "objetivo": "Construir una ficha de consulta dinámica con BUSCARV utilizando coincidencia exacta (FALSO o 0).",
+      "teoria": "La función =BUSCARV(valor_buscado; matriz; indicador_columna; FALSO) busca un código en la primera columna de la matriz y devuelve el dato ubicado en la columna indicada de esa misma fila. Usa siempre FALSO (o 0) al final para exigir coincidencia exacta.",
+      "enunciado": "A partir de la base de clientes en A2:D16, completa la ficha de búsqueda en filas 19 a 21 (columnas B, C y D) trayendo Cliente, País y Categoría para los códigos de prueba CACC-228, HSRV-527 e IALC-714 usando BUSCARV con coincidencia exacta.",
+      "funcionesRequeridas": ["BUSCARV", "VLOOKUP"],
+      "excelSpec": {
+        "sheetName": "Ficha_BUSCARV",
+        "headers": ["Código", "Cliente", "País", "Categoría"],
+        "rows": [
+          ["CABQ-140", "Martensen", "Colombia", "Lácteos"],
+          ["CACC-228", "Martensen", "Colombia", "Bebidas"],
+          ["CSBS-420", "Santander", "Colombia", "Condimentos"],
+          ["HSBC-155", "Santander", "Holanda", "Bebidas"],
+          ["HFBC-322", "Thomas", "Holanda", "Bebidas"],
+          ["HSRV-527", "Star", "Holanda", "Bebidas"],
+          ["HSBM-405", "Santander", "Holanda", "Repostería"],
+          ["CSCL-504", "Santander", "Colombia", "Bebidas"],
+          ["CALM-150", "Martensen", "Colombia", "Condimentos"],
+          ["CSRC-020", "Santander", "Colombia", "Lácteos"],
+          ["CSBB-300", "Star", "Colombia", "Repostería"],
+          ["ISCC-190", "Star", "Inglaterra", "Bebidas"],
+          ["IALS-800", "Martensen", "Inglaterra", "Condimentos"],
+          ["IALC-714", "Martensen", "Inglaterra", "Lácteos"],
+          ["ISCQ-60", "Santander", "Inglaterra", "Lácteos"],
+          ["", "", "", ""],
+          ["Código a buscar", "Cliente (BUSCARV)", "País (BUSCARV)", "Categoría (BUSCARV)"],
+          ["CACC-228", "", "", ""],
+          ["HSRV-527", "", "", ""],
+          ["IALC-714", "", "", ""]
+        ],
+        "targetCells": [
+          { "cell": "B19", "expected": "Martensen", "requireFormula": true, "requiredFunctions": ["BUSCARV", "VLOOKUP"], "requireExactLookup": true, "label": "Cliente CACC-228" },
+          { "cell": "C19", "expected": "Colombia", "requireFormula": true, "requiredFunctions": ["BUSCARV", "VLOOKUP"], "requireExactLookup": true, "label": "País CACC-228" },
+          { "cell": "D19", "expected": "Bebidas", "requireFormula": true, "requiredFunctions": ["BUSCARV", "VLOOKUP"], "requireExactLookup": true, "label": "Categoría CACC-228" },
+          { "cell": "B20", "expected": "Star", "requireFormula": true, "requiredFunctions": ["BUSCARV", "VLOOKUP"], "requireExactLookup": true, "label": "Cliente HSRV-527" },
+          { "cell": "C20", "expected": "Holanda", "requireFormula": true, "requiredFunctions": ["BUSCARV", "VLOOKUP"], "requireExactLookup": true, "label": "País HSRV-527" },
+          { "cell": "D20", "expected": "Bebidas", "requireFormula": true, "requiredFunctions": ["BUSCARV", "VLOOKUP"], "requireExactLookup": true, "label": "Categoría HSRV-527" },
+          { "cell": "B21", "expected": "Martensen", "requireFormula": true, "requiredFunctions": ["BUSCARV", "VLOOKUP"], "requireExactLookup": true, "label": "Cliente IALC-714" },
+          { "cell": "C21", "expected": "Inglaterra", "requireFormula": true, "requiredFunctions": ["BUSCARV", "VLOOKUP"], "requireExactLookup": true, "label": "País IALC-714" },
+          { "cell": "D21", "expected": "Lácteos", "requireFormula": true, "requiredFunctions": ["BUSCARV", "VLOOKUP"], "requireExactLookup": true, "label": "Categoría IALC-714" }
+        ]
+      },
+      "rubrica": [
+        "Uso de BUSCARV en todas las celdas de la ficha (B19:D21)",
+        "Coincidencia exacta configurada con FALSO o 0 en el cuarto argumento",
+        "Indicador de columna correcto (2 para Cliente, 3 para País y 4 para Categoría) y matriz bien fijada"
+      ]
+    },
+    {
+      "id": "E9",
+      "modulo": "excel",
+      "orden": 9,
+      "tipo": "excel_hoja",
+      "titulo": "Nivel E9 – Funciones de texto: CONCATENAR y EXTRAE",
+      "objetivo": "Unir nombres y apellidos con CONCATENAR y extraer segmentos específicos de un código o RUT con EXTRAE.",
+      "teoria": "CONCATENAR(texto1; \" \"; texto2) (o CONCAT) une varios textos en una sola celda; recuerda agregar un espacio \" \" entre nombre y apellido. EXTRAE(texto; posición_inicial; núm_caracteres) obtiene una parte específica de un texto (en inglés MID).",
+      "enunciado": "En la ficha de personal de Comercial Austral SpA: (1) une Nombre y Apellido con un espacio en D2:D6 usando CONCATENAR, y (2) extrae el código de área de 3 letras (ej. CON, ADM, RRH) desde el Código Interno en E2:E6 usando EXTRAE.",
+      "funcionesRequeridas": ["CONCATENAR", "CONCAT", "CONCATENATE", "EXTRAE", "MID"],
+      "excelSpec": {
+        "sheetName": "Funciones_Texto",
+        "headers": ["Nombre", "Apellido", "Código Interno", "Nombre Completo (CONCATENAR)", "Área (EXTRAE)"],
+        "rows": [
+          ["Javiera", "Morales", "CL-CON-014", "", ""],
+          ["Felipe", "Araya", "CL-ADM-027", "", ""],
+          ["Catalina", "Sepúlveda", "CL-RRH-039", "", ""],
+          ["Tomás", "Riquelme", "CL-VEN-045", "", ""],
+          ["Francisca", "Bustos", "CL-FIN-052", "", ""]
+        ],
+        "targetCells": [
+          { "cell": "D2", "expected": "Javiera Morales", "requireFormula": true, "requiredFunctions": ["CONCATENAR", "CONCAT", "CONCATENATE"], "label": "Nombre Completo fila 2" },
+          { "cell": "D3", "expected": "Felipe Araya", "requireFormula": true, "requiredFunctions": ["CONCATENAR", "CONCAT", "CONCATENATE"], "label": "Nombre Completo fila 3" },
+          { "cell": "D4", "expected": "Catalina Sepúlveda", "requireFormula": true, "requiredFunctions": ["CONCATENAR", "CONCAT", "CONCATENATE"], "label": "Nombre Completo fila 4" },
+          { "cell": "D5", "expected": "Tomás Riquelme", "requireFormula": true, "requiredFunctions": ["CONCATENAR", "CONCAT", "CONCATENATE"], "label": "Nombre Completo fila 5" },
+          { "cell": "D6", "expected": "Francisca Bustos", "requireFormula": true, "requiredFunctions": ["CONCATENAR", "CONCAT", "CONCATENATE"], "label": "Nombre Completo fila 6" },
+          { "cell": "E2", "expected": "CON", "requireFormula": true, "requiredFunctions": ["EXTRAE", "MID"], "label": "Área fila 2" },
+          { "cell": "E3", "expected": "ADM", "requireFormula": true, "requiredFunctions": ["EXTRAE", "MID"], "label": "Área fila 3" },
+          { "cell": "E4", "expected": "RRH", "requireFormula": true, "requiredFunctions": ["EXTRAE", "MID"], "label": "Área fila 4" },
+          { "cell": "E5", "expected": "VEN", "requireFormula": true, "requiredFunctions": ["EXTRAE", "MID"], "label": "Área fila 5" },
+          { "cell": "E6", "expected": "FIN", "requireFormula": true, "requiredFunctions": ["EXTRAE", "MID"], "label": "Área fila 6" }
+        ]
+      },
+      "rubrica": [
+        "Unión de Nombre y Apellido con espacio intermedio usando CONCATENAR/CONCAT en D2:D6",
+        "Extracción exacta de los 3 caracteres del área usando EXTRAE/MID en E2:E6",
+        "Todas las respuestas construidas con fórmulas y no texto escrito manualmente"
+      ]
+    },
+    {
+      "id": "E10",
+      "modulo": "excel",
+      "orden": 10,
+      "tipo": "excel_tabla_dinamica",
+      "titulo": "Nivel E10 – Tablas y tablas dinámicas",
+      "objetivo": "Dar formato de Tabla oficial a una base de trabajadores y construir un resumen de sueldos agrupado por cargo (Tabla Dinámica).",
+      "teoria": "Convertir un rango en Tabla de Excel (Ctrl+T) estructura tus datos con filtros y rangos dinámicos. A partir de una tabla puedes insertar una Tabla Dinámica (Insertar → Tabla dinámica) poniendo 'Cargo' en Filas y 'Suma de Sueldo' en Valores para resumir remuneraciones al instante.",
+      "enunciado": "Descarga la plantilla .xlsx (o completa el cuadro resumen). En Excel: (1) convierte la ficha de trabajadores (A1:D9) en formato de Tabla (Ctrl+T), y (2) crea una Tabla Dinámica (en otra hoja o al costado) que resuma la suma de sueldos por cada Cargo (Asistente Contable, Analista, Jefatura).",
+      "funcionesRequeridas": ["SUMAR.SI", "SUMIF"],
+      "excelSpec": {
+        "sheetName": "Trabajadores",
+        "headers": ["Nombre", "Cargo", "Sucursal", "Sueldo Base"],
+        "rows": [
+          ["Daniela Espinoza", "Asistente Contable", "Santiago", 950000],
+          ["Rodrigo Tapia", "Analista", "Valparaíso", 1350000],
+          ["Paula Contreras", "Asistente Contable", "Santiago", 980000],
+          ["Andrés Navarro", "Jefatura", "Santiago", 2100000],
+          ["Lorena Alarcón", "Analista", "Concepción", 1400000],
+          ["Mauricio Vega", "Asistente Contable", "Concepción", 920000],
+          ["Patricia Herrera", "Jefatura", "Valparaíso", 2250000],
+          ["Nicolás Cáceres", "Analista", "Santiago", 1300000],
+          ["", "", "", ""],
+          ["Resumen por Cargo", "Total Sueldos", "", ""],
+          ["Asistente Contable", "", "", ""],
+          ["Analista", "", "", ""],
+          ["Jefatura", "", "", ""],
+          ["Total General", "", "", ""]
+        ],
+        "expectedSummaryByCargo": {
+          "Asistente Contable": 2850000,
+          "Analista": 4050000,
+          "Jefatura": 4350000,
+          "Total General": 11250000
+        },
+        "targetCells": [
+          { "cell": "B12", "expected": 2850000, "requireFormula": true, "requiredFunctions": ["SUMAR.SI", "SUMIF"], "label": "Total Asistente Contable" },
+          { "cell": "B13", "expected": 4050000, "requireFormula": true, "requiredFunctions": ["SUMAR.SI", "SUMIF"], "label": "Total Analista" },
+          { "cell": "B14", "expected": 4350000, "requireFormula": true, "requiredFunctions": ["SUMAR.SI", "SUMIF"], "label": "Total Jefatura" },
+          { "cell": "B15", "expected": 11250000, "requireFormula": true, "requiredFunctions": ["SUMA", "SUM"], "label": "Total General Sueldos" }
+        ]
+      },
+      "rubrica": [
+        "Base de trabajadores estructurada como Tabla de Excel (o tabla ordenada)",
+        "Resumen de sueldos agrupado correctamente por cargo (Asistente Contable, Analista, Jefatura)",
+        "Total General consistente con la suma de remuneraciones de la nómina"
+      ]
+    },
+    {
+      "id": "W0",
+      "modulo": "word",
+      "orden": 1,
+      "tipo": "word_quiz",
+      "titulo": "Nivel W0 – Quiz: Interfaz y conceptos de Word",
+      "objetivo": "Verificar la teoría esencial de interfaz, configuración de página, sangrías, alineaciones, estilos y limpieza documental antes de practicar.",
+      "tiempoEstimado": "10 min",
+      "teoria": "Dominar la interfaz de Microsoft Word y el estándar corporativo (papel Carta 21,59 × 27,94 cm, márgenes 2,5 / 3,0 cm, cuerpo Arial 11 justificado, estilos y Mostrar todo ¶) evita errores comunes de maquetación y ahorra tiempo en la oficina.",
+      "enunciado": "Responde las 12 preguntas de alternativas sobre los conceptos clave de Microsoft Word. Si te equivocas en alguna pregunta recibirás una pista y podrás reintentar solo las preguntas falladas hasta lograr el 100%.",
+      "instrucciones": [
+        "Lee con calma cada pregunta y selecciona una alternativa (a, b, c o d).",
+        "Si fallas, lee la pista pedagógica para descubrir la respuesta correcta por ti mismo.",
+        "Al terminar la ronda, podrás reintentar únicamente las preguntas que fallaste hasta aprobar con 100%."
+      ],
+      "atajosUtiles": [
+        { "accion": "Justificar", "atajo": "Ctrl+J" },
+        { "accion": "Centrar", "atajo": "Ctrl+T" },
+        { "accion": "Alinear derecha", "atajo": "Ctrl+D" },
+        { "accion": "Cambiar mayúsculas", "atajo": "Mayús+F3" }
+      ],
+      "wordQuizSpec": {
+        "modo": "fijo",
+        "preguntas": [
+          {
+            "id": "q1",
+            "pregunta": "¿En qué pestaña se configuran Márgenes, Orientación y Tamaño de papel?",
+            "alternativas": [
+              { "letra": "a", "texto": "Revisar" },
+              { "letra": "b", "texto": "Disposición" },
+              { "letra": "c", "texto": "Correspondencia" },
+              { "letra": "d", "texto": "Referencias" }
+            ],
+            "correcta": "b",
+            "pista": "Piensa en la pestaña que organiza la estructura física de la hoja."
+          },
+          {
+            "id": "q2",
+            "pregunta": "¿Cuáles son las medidas del papel Carta usado en Chile?",
+            "alternativas": [
+              { "letra": "a", "texto": "21,0 × 29,7 cm" },
+              { "letra": "b", "texto": "21,59 × 27,94 cm" },
+              { "letra": "c", "texto": "21,59 × 35,56 cm" },
+              { "letra": "d", "texto": "14,8 × 21,0 cm" }
+            ],
+            "correcta": "b",
+            "pista": "Una de las opciones es A4 (europeo) y otra es Oficio, que es más largo."
+          },
+          {
+            "id": "q3",
+            "pregunta": "¿Qué medidas tiene el margen Normal corporativo?",
+            "alternativas": [
+              { "letra": "a", "texto": "1,27 cm en todos los bordes" },
+              { "letra": "b", "texto": "Sup./Inf. 2,5 cm; Izq./Der. 3,0 cm" },
+              { "letra": "c", "texto": "Sup./Inf. 5,0 cm; Izq./Der. 1,0 cm" },
+              { "letra": "d", "texto": "0,5 cm en todos" }
+            ],
+            "correcta": "b",
+            "pista": "1,27 cm en todos los bordes corresponde al margen Estrecho."
+          },
+          {
+            "id": "q4",
+            "pregunta": "¿Qué sangría deja la primera línea en el margen y desplaza las siguientes (glosarios y bibliografías)?",
+            "alternativas": [
+              { "letra": "a", "texto": "Primera línea" },
+              { "letra": "b", "texto": "Derecha" },
+              { "letra": "c", "texto": "Francesa" },
+              { "letra": "d", "texto": "Encuadernación" }
+            ],
+            "correcta": "c",
+            "pista": "Es lo contrario de la sangría de primera línea."
+          },
+          {
+            "id": "q5",
+            "pregunta": "¿Por qué no se usa la barra espaciadora para hacer sangrías?",
+            "alternativas": [
+              { "letra": "a", "texto": "Borra letras" },
+              { "letra": "b", "texto": "Genera desplazamientos irregulares y descuadra al cambiar fuente o impresora" },
+              { "letra": "c", "texto": "Activa modo lectura" },
+              { "letra": "d", "texto": "Cambia el papel a Oficio" }
+            ],
+            "correcta": "b",
+            "pista": "¿Todos los espacios miden lo mismo en todas las fuentes?"
+          },
+          {
+            "id": "q6",
+            "pregunta": "¿Cuál es la diferencia entre Interlineado y Espaciado posterior?",
+            "alternativas": [
+              { "letra": "a", "texto": "Son lo mismo" },
+              { "letra": "b", "texto": "Interlineado: entre líneas del mismo párrafo; Espaciado posterior: entre un párrafo y el siguiente" },
+              { "letra": "c", "texto": "Uno es solo para títulos y el otro para tablas" },
+              { "letra": "d", "texto": "Uno se mide en kilogramos" }
+            ],
+            "correcta": "b",
+            "pista": "Uno trabaja dentro del párrafo y el otro entre párrafos."
+          },
+          {
+            "id": "q7",
+            "pregunta": "¿Qué alineación deja rectos ambos bordes y es el estándar del cuerpo de cartas e informes?",
+            "alternativas": [
+              { "letra": "a", "texto": "Izquierda (Ctrl+Q)" },
+              { "letra": "b", "texto": "Centrar (Ctrl+T)" },
+              { "letra": "c", "texto": "Derecha (Ctrl+D)" },
+              { "letra": "d", "texto": "Justificar (Ctrl+J)" }
+            ],
+            "correcta": "d",
+            "pista": "Busca la que alinea con los dos márgenes a la vez."
+          },
+          {
+            "id": "q8",
+            "pregunta": "En una carta formal, ¿cómo se alinean la fecha y la firma?",
+            "alternativas": [
+              { "letra": "a", "texto": "Fecha izquierda, firma justificada" },
+              { "letra": "b", "texto": "Fecha derecha (Ctrl+D), firma centrada (Ctrl+T)" },
+              { "letra": "c", "texto": "Fecha centrada, firma derecha" },
+              { "letra": "d", "texto": "Ambas justificadas" }
+            ],
+            "correcta": "b",
+            "pista": "Recuerda el modelo de carta formal que viste en clases. ¿Dónde va \"Santiago, …\"?"
+          },
+          {
+            "id": "q9",
+            "pregunta": "¿Qué fuente y tamaño es el estándar para el cuerpo de documentos administrativos?",
+            "alternativas": [
+              { "letra": "a", "texto": "Comic Sans o Brush Script 16 pt" },
+              { "letra": "b", "texto": "Arial o Calibri 11 o 12 pt" },
+              { "letra": "c", "texto": "Impact o Algerian 8 pt" },
+              { "letra": "d", "texto": "Courier New 18 pt" }
+            ],
+            "correcta": "b",
+            "pista": "Piensa en fuentes limpias, sobrias y en un tamaño legible."
+          },
+          {
+            "id": "q10",
+            "pregunta": "Escribiste un párrafo con Bloq Mayús activado. ¿Qué comando lo pasa a Tipo oración sin reescribir?",
+            "alternativas": [
+              { "letra": "a", "texto": "Mostrar todo (¶)" },
+              { "letra": "b", "texto": "Cambiar mayúsculas y minúsculas (Aa o Mayús+F3)" },
+              { "letra": "c", "texto": "Aumentar sangría" },
+              { "letra": "d", "texto": "Orientación horizontal" }
+            ],
+            "correcta": "b",
+            "pista": "Está en el grupo Fuente y su ícono tiene dos letras."
+          },
+          {
+            "id": "q11",
+            "pregunta": "¿Cuál es la principal ventaja de usar Estilos (Normal, Título 1, Título 2)?",
+            "alternativas": [
+              { "letra": "a", "texto": "Uniformidad y actualizar todo modificando el estilo una vez" },
+              { "letra": "b", "texto": "Impiden guardar" },
+              { "letra": "c", "texto": "Cambian el idioma" },
+              { "letra": "d", "texto": "Eliminan márgenes" }
+            ],
+            "correcta": "a",
+            "pista": "¿Qué pasa si tu jefatura pide cambiar el color de todos los subtítulos de un informe de 100 páginas?"
+          },
+          {
+            "id": "q12",
+            "pregunta": "Con Mostrar todo (¶) activo ves muchos puntos (······) y varios ¶ vacíos seguidos. ¿Qué indica?",
+            "alternativas": [
+              { "letra": "a", "texto": "Listo para imprimir" },
+              { "letra": "b", "texto": "Se usaron espacios para alinear y varios Enter para separar párrafos" },
+              { "letra": "c", "texto": "Fuentes protegidas" },
+              { "letra": "d", "texto": "Papel Oficio" }
+            ],
+            "correcta": "b",
+            "pista": "Cada punto representa una pulsación de una tecla y cada ¶ otra. ¿Cuáles?"
+          }
+        ]
+      },
+      "rubrica": [
+        "Dominio de pestañas, configuración de página y márgenes corporativos",
+        "Comprensión de sangrías, alineaciones, interlineado y espaciado posterior",
+        "Uso adecuado de estilos, comandos de texto y auditoría con Mostrar todo (¶)"
+      ]
+    },
+    {
+      "id": "W1",
+      "modulo": "word",
+      "orden": 2,
+      "tipo": "word_docx",
+      "titulo": "Nivel W1 – Formato de fuente y Copiar formato (brocha)",
+      "objetivo": "Aplicar formatos de fuente precisos, resaltado selectivo, cambio de mayúsculas y la herramienta Copiar formato sobre una plantilla .docx.",
+      "tiempoEstimado": "15 min",
+      "teoria": "El grupo Fuente cambia el aspecto de las letras seleccionadas (tipografía, tamaño, negrita, cursiva, subrayado, color y resaltado). La brocha (Copiar formato, Ctrl+Mayús+C) copia el estilo de un texto a otro. Para borrar formato directo usa Ctrl+Barra espaciadora.",
+      "enunciado": "Descarga la plantilla .docx con las 5 oraciones base, aplica en Microsoft Word el formato exacto solicitado para cada línea sin alterar las palabras y sube tu archivo guardado.",
+      "instrucciones": [
+        "Descarga la plantilla .docx y ábrela en Microsoft Word.",
+        "Línea 1: aplica Negrita (Ctrl+N) y color Azul Marino (#002060).",
+        "Línea 2: aplica Cursiva (Ctrl+K), fuente Georgia y tamaño 12 pt.",
+        "Línea 3: aplica Subrayado (Ctrl+S) y resaltado amarillo SOLO en las palabras \"INCLUSIÓN LABORAL\" (sin resaltar el resto de la oración).",
+        "Línea 4: convierte toda la línea a MAYÚSCULAS usando Mayús+F3 o el botón Aa.",
+        "Línea 5: usa Copiar formato (la brocha) desde la línea 1 para que quede idéntica.",
+        "Guarda como W1_Formato_Fuente_[SuNombre].docx con F12 y súbelo aquí."
+      ],
+      "atajosUtiles": [
+        { "accion": "Negrita", "atajo": "Ctrl+N" },
+        { "accion": "Cursiva", "atajo": "Ctrl+K" },
+        { "accion": "Subrayado", "atajo": "Ctrl+S" },
+        { "accion": "Cambiar mayúsculas", "atajo": "Mayús+F3" },
+        { "accion": "Copiar formato", "atajo": "Ctrl+Mayús+C" },
+        { "accion": "Guardar como", "atajo": "F12" }
+      ],
+      "wordDocxSpec": {
+        "validationKey": "W1",
+        "templateId": "W1",
+        "templateFileName": "Plantilla_W1_Formato_Fuente.docx"
+      },
+      "rubrica": [
+        "Línea 1 completa con negrita y color Azul Marino (#002060)",
+        "Línea 2 en cursiva, fuente Georgia y tamaño 12 pt",
+        "Línea 3 con subrayado y resaltado amarillo únicamente en \"INCLUSIÓN LABORAL\"",
+        "Línea 4 convertida a mayúsculas sostenidas",
+        "Línea 5 con el mismo formato copiado de la línea 1 y texto original sin modificar"
+      ]
+    },
+    {
+      "id": "W2",
+      "modulo": "word",
+      "orden": 3,
+      "tipo": "word_docx",
+      "titulo": "Nivel W2 – Configuración de página: Carta y márgenes corporativos",
+      "objetivo": "Configurar un documento corporativo desde cero con tamaño Carta, orientación vertical y márgenes Normal estándar.",
+      "tiempoEstimado": "15 min",
+      "teoria": "Los márgenes son el espacio entre el borde del papel y el texto. Estándar Normal corporativo: 2,5 cm superior e inferior y 3,0 cm izquierdo y derecho. Estrecho: 1,27 cm. Moderado: 2,54 arriba/abajo y 1,91 a los lados. Papel Carta (Chile): 21,59 × 27,94 cm. Oficio: 21,59 × 35,56 cm. A4: 21,0 × 29,7 cm.",
+      "enunciado": "Crea un documento en blanco en Microsoft Word, configura papel Carta y márgenes corporativos, escribe un título y explica con tus palabras para qué sirven los márgenes en un documento administrativo.",
+      "instrucciones": [
+        "Crea un documento en blanco en Microsoft Word.",
+        "Activa Vista > Regla, Vista > Panel de navegación y Mostrar todo (¶).",
+        "Ve a Disposición > Tamaño y selecciona Carta (21,59 × 27,94 cm).",
+        "Ve a Disposición > Márgenes > Márgenes personalizados: Superior 2,5 cm, Inferior 2,5 cm, Izquierdo 3,0 cm y Derecho 3,0 cm.",
+        "Escribe como título \"Configuración de página\" y debajo un párrafo explicando para qué sirven los márgenes (mínimo 3 líneas).",
+        "Verifica en la regla que el área útil de escritura mida 15,59 cm de ancho.",
+        "Guarda como W2_Configuracion_Pagina_[SuNombre].docx y súbelo aquí."
+      ],
+      "atajosUtiles": [
+        { "accion": "Guardar como", "atajo": "F12" },
+        { "accion": "Ortografía y gramática", "atajo": "F7" },
+        { "accion": "Vista previa / Imprimir", "atajo": "Ctrl+P" }
+      ],
+      "wordDocxSpec": {
+        "validationKey": "W2",
+        "requireCarta": true,
+        "requireMarginsNormal": true,
+        "aiRubricNotes": [
+          "El párrafo explica correctamente la función de los márgenes (facilitar lectura, encuadernación o archivado, evitar cortes al imprimir)."
+        ]
+      },
+      "rubrica": [
+        "Tamaño de papel Carta (21,59 × 27,94 cm) y orientación vertical",
+        "Márgenes corporativos exactos: 2,5 cm superior/inferior y 3,0 cm izquierdo/derecho",
+        "Título y párrafo explicativo claro sobre la utilidad de los márgenes en oficina"
+      ]
+    },
+    {
+      "id": "W3",
+      "modulo": "word",
+      "orden": 4,
+      "tipo": "word_docx",
+      "titulo": "Nivel W3 – Comunicado interno: alineación, interlineado y lista numerada",
+      "objetivo": "Aplicar alineaciones profesionales, interlineado 1,5 y listas numeradas automáticas sobre un comunicado interno sin usar espacios manuales.",
+      "tiempoEstimado": "15 min",
+      "teoria": "En documentos formales se usa Centrar (Ctrl+T) para títulos, Derecha (Ctrl+D) para fechas, Justificar (Ctrl+J) para párrafos de cuerpo e Izquierda (Ctrl+Q) para listados. Para interlineado rápido: Ctrl+1 (sencillo), Ctrl+5 (1,5) y Ctrl+2 (doble).",
+      "enunciado": "Descarga la plantilla del comunicado interno de Fundación TACAL, aplica las alineaciones, el interlineado y la lista numerada solicitados en Word y sube tu .docx terminado.",
+      "instrucciones": [
+        "Descarga la plantilla .docx y ábrela en Microsoft Word.",
+        "Centra el título principal \"COMUNICADO INTERNO DE CAPACITACIÓN — FUNDACIÓN TACAL\" (Ctrl+T).",
+        "Alinea la fecha \"Santiago de Chile, noviembre de 2026\" a la derecha (Ctrl+D), sin usar espacios.",
+        "Justifica el párrafo principal (Ctrl+J) y aplícale interlineado 1,5 (Ctrl+5).",
+        "Convierte las tres líneas de requisitos en una lista numerada automática (grupo Párrafo > Numeración).",
+        "Guarda como W3_Comunicado_[SuNombre].docx y súbelo aquí."
+      ],
+      "atajosUtiles": [
+        { "accion": "Centrar", "atajo": "Ctrl+T" },
+        { "accion": "Alinear derecha", "atajo": "Ctrl+D" },
+        { "accion": "Justificar", "atajo": "Ctrl+J" },
+        { "accion": "Interlineado 1,5", "atajo": "Ctrl+5" }
+      ],
+      "wordDocxSpec": {
+        "validationKey": "W3",
+        "templateId": "W3",
+        "templateFileName": "Plantilla_W3_Comunicado.docx"
+      },
+      "rubrica": [
+        "Título centrado con comando de alineación",
+        "Fecha alineada a la derecha sin espacios manuales",
+        "Párrafo principal justificado con interlineado 1,5",
+        "Tres requisitos en lista numerada automática y documento limpio sin espacios fantasma"
+      ]
+    },
+    {
+      "id": "W4",
+      "modulo": "word",
+      "orden": 5,
+      "tipo": "word_docx",
+      "titulo": "Nivel W4 – Párrafos profesionales: alineaciones, espaciado y sangrías",
+      "objetivo": "Maquetar párrafos ejecutivos con sangría de primera línea, sangría francesa para glosarios y espaciado posterior sin doble Enter.",
+      "tiempoEstimado": "20 min",
+      "teoria": "La sangría de primera línea (1,25 cm) marca el comienzo de cada párrafo de desarrollo. La sangría francesa (Ctrl+F, 1,5 cm) deja sobresaliendo el término y alinea la definición en bloque, ideal para glosarios y bibliografías. El espaciado posterior separa párrafos limpiamente sin presionar Enter dos veces.",
+      "enunciado": "Crea un comunicado en blanco aplicando alineaciones formales, dos párrafos de desarrollo con sangría de primera línea y espaciado posterior, y un mini glosario de dos términos con sangría francesa.",
+      "instrucciones": [
+        "En un documento nuevo, escribe en la línea 1: \"Santiago, 17 de noviembre de 2026\" y alinéala a la derecha (Ctrl+D).",
+        "En la línea 2 escribe: \"COMUNICADO INTERNO N.º 04/2026\", céntralo (Ctrl+T) y ponlo en negrita (Ctrl+N).",
+        "Escribe dos párrafos informativos de al menos 4 líneas cada uno (>250 caracteres). Aplícales: justificado, interlineado 1,5, espaciado posterior 10 pt y sangría de primera línea de 1,25 cm.",
+        "Debajo, escribe dos definiciones breves que comiencen exactamente con \"Márgenes:\" y \"Sangría:\" y aplícales sangría francesa de 1,5 cm.",
+        "Activa Mostrar todo (¶) para verificar que no haya Enter vacíos entre párrafos ni espacios dobles.",
+        "Guarda como W4_Parrafos_Sangrias_[SuNombre].docx y súbelo aquí."
+      ],
+      "atajosUtiles": [
+        { "accion": "Alinear derecha", "atajo": "Ctrl+D" },
+        { "accion": "Centrar", "atajo": "Ctrl+T" },
+        { "accion": "Justificar", "atajo": "Ctrl+J" },
+        { "accion": "Interlineado 1,5", "atajo": "Ctrl+5" },
+        { "accion": "Sangría francesa", "atajo": "Ctrl+F" }
+      ],
+      "wordDocxSpec": {
+        "validationKey": "W4",
+        "requireCleanliness": true,
+        "aiRubricNotes": [
+          "Las definiciones de Márgenes y Sangría son conceptualmente correctas y los párrafos informativos tienen buena redacción."
+        ]
+      },
+      "rubrica": [
+        "Fecha con \"Santiago\" alineada a la derecha y título centrado en negrita",
+        "Dos párrafos de cuerpo (>250 caracteres) justificados, interlineado 1,5, posterior 10 pt y sangría primera línea 1,25 cm",
+        "Definiciones \"Márgenes:\" y \"Sangría:\" con sangría francesa de 1,5 cm y contenido correcto",
+        "Auditoría con ¶ aprobada: cero doble Enter y cero espacios fantasma"
+      ]
+    },
+    {
+      "id": "W5",
+      "modulo": "word",
+      "orden": 6,
+      "tipo": "word_docx",
+      "titulo": "Nivel W5 – Estilos corporativos y jerarquía",
+      "objetivo": "Modificar los estilos Normal, Título 1 y Título 2 desde la galería de Estilos para construir un documento jerárquico actualizable.",
+      "tiempoEstimado": "20 min",
+      "teoria": "Un estilo guarda un conjunto completo de fuente y párrafo. Para cambiarlo en todo el documento, haz clic derecho sobre el estilo en Inicio > Estilos y elige Modificar. Nunca reemplaces los estilos pintando los títulos a mano uno por uno: los estilos son los que alimentan el Panel de navegación y la tabla de contenido.",
+      "enunciado": "En un documento nuevo, modifica las definiciones de los estilos Normal, Título 1 y Título 2 según el estándar TACAL y redacta un esquema de informe con capítulos, subcapítulos y párrafos de texto.",
+      "instrucciones": [
+        "Haz clic derecho en el estilo Normal > Modificar: Arial 11 pt, justificado, interlineado 1,15, espaciado posterior 8 pt.",
+        "Modifica el estilo Título 1: Montserrat o Arial 16 pt, negrita, color Azul Marino (#002060), espaciado anterior 12 pt y posterior 6 pt.",
+        "Modifica el estilo Título 2: Arial 13 pt, negrita, color Naranjo (#E36C0A), espaciado anterior 8 pt y posterior 4 pt.",
+        "Redacta un esquema de informe con al menos 2 capítulos (aplicando estilo Título 1), 2 subcapítulos (aplicando estilo Título 2) y un párrafo con texto bajo cada uno (estilo Normal, mínimo 4 párrafos Normal).",
+        "Abre Vista > Panel de navegación y comprueba que tu jerarquía aparezca automáticamente.",
+        "Guarda como W5_Estilos_Corporativos_[SuNombre].docx y súbelo aquí."
+      ],
+      "atajosUtiles": [
+        { "accion": "Aplicar estilo Normal", "atajo": "Ctrl+Mayús+N" },
+        { "accion": "Guardar como", "atajo": "F12" },
+        { "accion": "Ortografía", "atajo": "F7" }
+      ],
+      "wordDocxSpec": {
+        "validationKey": "W5"
+      },
+      "rubrica": [
+        "Estilo Normal modificado correctamente en el documento (Arial 11 pt, justificado, 1,15, posterior 8 pt)",
+        "Estilo Título 1 modificado correctamente (Montserrat o Arial 16 pt, negrita, #002060, ant 12 / post 6 pt)",
+        "Estilo Título 2 modificado correctamente (Arial 13 pt, negrita, #E36C0A, ant 8 / post 4 pt)",
+        "Jerarquía aplicada con al menos 2 Título 1, 2 Título 2 y 4 párrafos Normal sin formato manual aislado"
+      ]
+    },
+    {
+      "id": "W6",
+      "modulo": "word",
+      "orden": 7,
+      "tipo": "word_docx",
+      "titulo": "Nivel W6 – Saneamiento de texto descuadrado",
+      "objetivo": "Limpiar en segundos un texto pegado con mal formato usando Borrar todo el formato, Tipo oración y estilo Normal.",
+      "tiempoEstimado": "15 min",
+      "teoria": "Cuando recibes textos copiados con colores, Comic Sans o todo en mayúsculas, no los reescribas: selecciona el texto, usa Borrar todo el formato (Ctrl+Barra espaciadora), pásalo a Tipo oración con Aa (o Mayús+F3) y aplica el estilo Normal (Ctrl+Mayús+N).",
+      "enunciado": "Descarga la plantilla con el texto descuadrado (Comic Sans rojo subrayado, todo en mayúsculas y con espacios al principio), sanéalo completamente en Word conservando las palabras originales y sube el .docx limpio.",
+      "instrucciones": [
+        "Descarga la plantilla .docx y ábrela en Microsoft Word.",
+        "Selecciona todo el párrafo y presiona Ctrl+Barra espaciadora (o el botón Borrar todo el formato).",
+        "Con el botón Cambiar mayúsculas y minúsculas (Aa) conviértelo a Tipo oración.",
+        "Elimina los espacios iniciales sobrantes (usa Mostrar todo ¶ para ver los puntos al inicio).",
+        "Aplica el estilo Normal (Ctrl+Mayús+N).",
+        "Corrige la mayúscula inicial de los nombres propios (por ejemplo, Fundación).",
+        "Guarda como W6_Saneamiento_[SuNombre].docx y súbelo aquí."
+      ],
+      "atajosUtiles": [
+        { "accion": "Seleccionar todo", "atajo": "Ctrl+E" },
+        { "accion": "Borrar formato", "atajo": "Ctrl+Barra espaciadora" },
+        { "accion": "Cambiar mayúsculas", "atajo": "Mayús+F3" },
+        { "accion": "Estilo Normal", "atajo": "Ctrl+Mayús+N" }
+      ],
+      "wordDocxSpec": {
+        "validationKey": "W6",
+        "templateId": "W6",
+        "templateFileName": "Plantilla_W6_Saneamiento.docx",
+        "aiRubricNotes": [
+          "La primera letra de la oración va en mayúscula y el nombre propio \"Fundación\" está correctamente escrito con mayúscula inicial."
+        ]
+      },
+      "rubrica": [
+        "Eliminación completa de Comic Sans, color rojo (#FF0000), subrayado y tamaño 15 pt",
+        "Conversión correcta a Tipo oración (sin texto en mayúsculas sostenidas ni w:caps)",
+        "Limpieza de espacios iniciales y dobles + aplicación del estilo Normal",
+        "Texto original conservado con mayúscula inicial y \"Fundación\" bien escrita"
+      ]
+    },
+    {
+      "id": "W7",
+      "modulo": "word",
+      "orden": 8,
+      "tipo": "word_docx",
+      "titulo": "Nivel W7 – Buscar y reemplazar + edición de tablas",
+      "objetivo": "Corregir términos repetidos en todo el documento con Buscar y reemplazar (Ctrl+L) y dar formato profesional a una tabla administrativa.",
+      "tiempoEstimado": "15 min",
+      "teoria": "Ctrl+L abre Buscar y reemplazar para sustituir todas las apariciones de una palabra de una sola vez con 'Reemplazar todos'. Al hacer clic dentro de una tabla aparecen las pestañas contextuales Diseño de tabla (sombreado y bordes) y Disposición (insertar filas y alineación de celdas).",
+      "enunciado": "Descarga la plantilla con el texto que contiene códigos erróneos y la tabla de participantes, corrige el texto con Ctrl+L, agrega una nueva fila con tus datos, sombrea el encabezado y centra la columna Estado.",
+      "instrucciones": [
+        "Descarga la plantilla .docx y ábrela en Microsoft Word.",
+        "Presiona Ctrl+L: busca \"ERRÓNEO\", reemplaza por \"CORRECTO\" y presiona \"Reemplazar todos\".",
+        "Agrega una fila nueva debajo de \"Carlos Soto Méndez\" (clic derecho > Insertar > Insertar filas debajo) y completa las 4 columnas: N° \"03\", tu nombre, tu cargo administrativo y un estado.",
+        "Aplica un color de sombreado a toda la fila de encabezado (Diseño de tabla > Sombreado).",
+        "Centra horizontalmente el texto de toda la columna \"Estado\" (encabezado y filas).",
+        "Guarda como W7_Reemplazar_Tablas_[SuNombre].docx y súbelo aquí."
+      ],
+      "atajosUtiles": [
+        { "accion": "Buscar y reemplazar", "atajo": "Ctrl+L" },
+        { "accion": "Buscar", "atajo": "Ctrl+B" },
+        { "accion": "Centrar", "atajo": "Ctrl+T" },
+        { "accion": "Guardar como", "atajo": "F12" }
+      ],
+      "wordDocxSpec": {
+        "validationKey": "W7",
+        "templateId": "W7",
+        "templateFileName": "Plantilla_W7_Reemplazar_Tablas.docx"
+      },
+      "rubrica": [
+        "Reemplazo total: 0 apariciones de \"ERRÓNEO\" y 3 de \"CORRECTO\"",
+        "Tabla ampliada a 4 filas con datos propios completos en la fila 4",
+        "Color de sombreado aplicado a todas las celdas del encabezado",
+        "Columna \"Estado\" centrada en todas las filas de la tabla"
+      ]
+    },
+    {
+      "id": "W8",
+      "modulo": "word",
+      "orden": 9,
+      "tipo": "word_docx",
+      "titulo": "Nivel W8 – Actividad final: Memorándum N.º 18/2026 (integradora)",
+      "objetivo": "Integrar configuración de página, estilos corporativos modificados, formato por bloque, transcripción fiel y auditoría con ¶ en un documento ejecutivo real.",
+      "tiempoEstimado": "40 min",
+      "contextoLaboral": "Usted se desempeña como Asistente Administrativo en Fundación TACAL. Su jefatura le entrega este borrador en texto plano para que lo transcriba en Word y lo entregue con presentación ejecutiva, listo para difusión interna.",
+      "teoria": "En un memorándum ejecutivo breve, los estilos Título 1 (14 pt, #002060) y Título 2 (12 pt, #E36C0A) son levemente más compactos que en un informe extenso (como W5), manteniendo el estándar de papel Carta, márgenes 2,5 / 3,0 cm, Arial 11 justificado y auditoría limpia con ¶.",
+      "enunciado": "Transcribe en un documento Word en blanco el borrador entregado abajo, corrige mayúsculas y ortografía, configura página y estilos según las especificaciones exactas y sube tu archivo final .docx.",
+      "textoBase": "santiago, 17 de noviembre de 2026\nMEMORÁNDUM N.º 18/2026 · GESTIÓN DOCUMENTAL CORPORATIVA\n1. propósito del comunicado\nel presente documento tiene por finalidad establecer los estándares oficiales de presentación visual que deberán cumplir todos los informes, cartas y actas emitidos por el área administrativa a partir del presente mes. la uniformidad documental fortalece nuestra imagen institucional y facilita la lectura ejecutiva.\n2. estándares obligatorios de configuración y formato\ntodo documento oficial deberá elaborarse respetando estrictamente las siguientes especificaciones técnicas: tamaño de papel carta, márgenes normal de dos coma cinco centímetros superior e inferior y tres centímetros izquierdo y derecho, tipografía arial de once puntos y cuerpo de texto justificado.\n2.1. ordenamiento de párrafos y jerarquía\nlos párrafos de desarrollo deberán mantener un interlineado de uno coma cinco líneas, una sangría de primera línea de uno coma veinticinco centímetros y un espaciado posterior de ocho puntos, evitando dejar líneas en blanco manuales mediante la tecla enter.\natentamente, coordinación de asistencia administrativa · fundación tacal.",
+      "instrucciones": [
+        "Crea un documento en blanco y guárdalo como Memo_18_Estandares_Corporativos_[SuNombre].docx. Configura papel Carta, orientación vertical y márgenes 2,5 / 2,5 / 3,0 / 3,0 cm.",
+        "Transcribe el texto base corrigiendo mayúsculas al inicio de oración y en nombres propios (Santiago, Fundación TACAL, Coordinación de Asistencia Administrativa) y revisa ortografía con F7.",
+        "Modifica los estilos en Inicio > Estilos: Normal en Arial 11 pt, negro/automático, justificado, interlineado 1,5, espaciado posterior 8 pt y sangría primera línea 1,25 cm; Título 1 en Montserrat o Arial 14 pt, negrita, #002060, sin sangría; Título 2 en Arial 12 pt, negrita, #E36C0A, sin sangría.",
+        "Aplica el formato por bloque: Fecha en Arial 11 a la derecha sin sangría; Título del memorándum en Arial 14 pt negrita centrado sin sangría; \"1. Propósito…\" y \"2. Estándares…\" con estilo Título 1; \"2.1. Ordenamiento…\" con estilo Título 2; los 3 párrafos de desarrollo en estilo Normal; Cierre (\"Atentamente…\") en Arial 11 negrita centrado sin sangría.",
+        "Realiza auditoría con Mostrar todo (¶): cero doble Enter y cero espacios dobles. Revisa vista previa con Ctrl+P y guarda con Ctrl+G."
+      ],
+      "atajosUtiles": [
+        { "accion": "Guardar", "atajo": "Ctrl+G" },
+        { "accion": "Guardar como", "atajo": "F12" },
+        { "accion": "Ortografía", "atajo": "F7" },
+        { "accion": "Vista previa / Imprimir", "atajo": "Ctrl+P" },
+        { "accion": "Interlineado 1,5", "atajo": "Ctrl+5" },
+        { "accion": "Justificar", "atajo": "Ctrl+J" }
+      ],
+      "wordDocxSpec": {
+        "validationKey": "W8",
+        "requireCarta": true,
+        "requireMarginsNormal": true,
+        "requireCleanliness": true,
+        "aiRubricNotes": [
+          "Criterio 9: Mayúsculas correctas al inicio de cada oración y en nombres propios (Santiago, Fundación TACAL, Coordinación de Asistencia Administrativa).",
+          "Criterio 10: Transcripción fiel y sin faltas de ortografía comparando con el texto base (ignorar diferencias menores de puntuación)."
+        ]
+      },
+      "rubrica": [
+        "1. Página Carta, vertical y márgenes 2,5 / 2,5 / 3,0 / 3,0 cm",
+        "2. Fecha alineada a la derecha sin sangría",
+        "3. Título del memorándum centrado, negrita, 14 pt y sin sangría",
+        "4. Dos párrafos con estilo Título 1 y estilo Título 1 (14 pt, negrita, #002060) en styles.xml",
+        "5. Un párrafo con estilo Título 2 y estilo Título 2 (12 pt, negrita, #E36C0A) en styles.xml",
+        "6. Tres párrafos de cuerpo en Arial 11, justificado, interlineado 1,5, posterior 8 pt y sangría 1,25 cm",
+        "7. Cierre centrado, negrita y sin sangría",
+        "8. Auditoría con ¶: cero párrafos vacíos entre contenidos y cero espacios dobles",
+        "9. Mayúsculas correctas al inicio de oración y en nombres propios (IA)",
+        "10. Transcripción fiel del borrador sin faltas de ortografía (IA)"
+      ]
+    },
+    {
+      "id": "W9",
+      "modulo": "word",
+      "orden": 10,
+      "opcional": true,
+      "tipo": "word_quiz",
+      "titulo": "Nivel W9 – Quiz de atajos esenciales (opcional · repaso)",
+      "objetivo": "Ejercitar de memoria los atajos de teclado más usados en Microsoft Word en español (Windows) para trabajar con velocidad profesional.",
+      "tiempoEstimado": "10 min",
+      "teoria": "Usar atajos de teclado en Word en español (Windows) multiplica tu velocidad al dar formato, corregir ortografía, guardar respaldos y alinear documentos sin despegar las manos del teclado.",
+      "enunciado": "En cada intento se generan 10 preguntas al azar del banco de 24 atajos esenciales de Word en español (Windows). Responde todas y reintenta las que falles hasta llegar al 100%.",
+      "instrucciones": [
+        "Identifica el atajo de teclado en Word (español, Windows) que corresponde a cada acción.",
+        "Si fallas una pregunta, revisa la pista y al final reintenta solo las preguntas que fallaste."
+      ],
+      "atajosUtiles": [
+        { "accion": "Guardar", "atajo": "Ctrl+G" },
+        { "accion": "Guardar como", "atajo": "F12" },
+        { "accion": "Pegar sin formato", "atajo": "Ctrl+Alt+V" },
+        { "accion": "Reemplazar", "atajo": "Ctrl+L" }
+      ],
+      "wordQuizSpec": {
+        "modo": "atajos_aleatorios",
+        "cantidadPreguntas": 10,
+        "bancoAtajos": [
+          { "accion": "Negrita", "atajo": "Ctrl+N" },
+          { "accion": "Cursiva", "atajo": "Ctrl+K" },
+          { "accion": "Subrayado", "atajo": "Ctrl+S" },
+          { "accion": "Alinear izquierda", "atajo": "Ctrl+Q" },
+          { "accion": "Centrar", "atajo": "Ctrl+T" },
+          { "accion": "Alinear derecha", "atajo": "Ctrl+D" },
+          { "accion": "Justificar", "atajo": "Ctrl+J" },
+          { "accion": "Interlineado sencillo", "atajo": "Ctrl+1" },
+          { "accion": "Interlineado 1,5", "atajo": "Ctrl+5" },
+          { "accion": "Interlineado doble", "atajo": "Ctrl+2" },
+          { "accion": "Deshacer", "atajo": "Ctrl+Z" },
+          { "accion": "Rehacer", "atajo": "Ctrl+Y" },
+          { "accion": "Guardar", "atajo": "Ctrl+G" },
+          { "accion": "Guardar como", "atajo": "F12" },
+          { "accion": "Imprimir", "atajo": "Ctrl+P" },
+          { "accion": "Buscar", "atajo": "Ctrl+B" },
+          { "accion": "Reemplazar", "atajo": "Ctrl+L" },
+          { "accion": "Seleccionar todo", "atajo": "Ctrl+E" },
+          { "accion": "Ortografía", "atajo": "F7" },
+          { "accion": "Cambiar mayúsculas", "atajo": "Mayús+F3" },
+          { "accion": "Salto de página", "atajo": "Ctrl+Enter" },
+          { "accion": "Borrar formato", "atajo": "Ctrl+Barra espaciadora" },
+          { "accion": "Copiar formato", "atajo": "Ctrl+Mayús+C" },
+          { "accion": "Pegar texto sin formato", "atajo": "Ctrl+Alt+V" }
+        ]
+      },
+      "rubrica": [
+        "Reconocimiento preciso de los 10 atajos de teclado de Word en español (Windows)"
+      ]
+    }
+  ]
+}

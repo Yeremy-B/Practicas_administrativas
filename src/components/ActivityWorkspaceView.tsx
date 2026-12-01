@@ -5,6 +5,7 @@ import {
   CheckSquare,
   Download,
   Loader2,
+  LogIn,
   Send,
   Sparkles,
   AlertTriangle,
@@ -27,6 +28,7 @@ import {
   validateWordDocument,
 } from '../lib/validators';
 import { downloadActivityPdf } from '../lib/pdfExport';
+import { auth } from '../lib/firebase';
 import { AccountingWorkspace } from './workspaces/AccountingWorkspace';
 import { ExcelWorkspace } from './workspaces/ExcelWorkspace';
 import { WordWorkspace } from './workspaces/WordWorkspace';
@@ -40,6 +42,9 @@ interface ActivityWorkspaceViewProps {
   failedCriterionCounts: Record<string, number>;
   hasNextLevel: boolean;
   nextLevelTitle?: string;
+  isSignedIn: boolean;
+  authLoading: boolean;
+  onSignIn: () => void;
   onBackToMap: () => void;
   onGoToNextLevel: () => void;
   onActivityReplaced: (newActivity: Activity) => void;
@@ -68,6 +73,9 @@ export function ActivityWorkspaceView({
   failedCriterionCounts,
   hasNextLevel,
   nextLevelTitle,
+  isSignedIn,
+  authLoading,
+  onSignIn,
   onBackToMap,
   onGoToNextLevel,
   onActivityReplaced,
@@ -96,6 +104,7 @@ export function ActivityWorkspaceView({
   // Review & generation state
   const [reviewing, setReviewing] = useState(false);
   const [reviewError, setReviewError] = useState<string | null>(null);
+  const [authRequiredNotice, setAuthRequiredNotice] = useState(false);
   const [reviewResult, setReviewResult] = useState<TutorReviewResult | null>(null);
   const [lastAttemptNumber, setLastAttemptNumber] = useState<number>(attemptCount);
   const [generatingNew, setGeneratingNew] = useState(false);
@@ -111,18 +120,41 @@ export function ActivityWorkspaceView({
     setWordDoc(null);
     setReviewResult(null);
     setReviewError(null);
+    setAuthRequiredNotice(false);
     setMobileTab('instrucciones');
   }, [activity.id]);
 
+  // Clear 401 prompt automatically once user signs in
+  useEffect(() => {
+    if (isSignedIn) {
+      setAuthRequiredNotice(false);
+    }
+  }, [isSignedIn]);
+
   const handleGenerateNewExercise = async () => {
+    const currentUser = auth.currentUser;
+    if (!isSignedIn || !currentUser) {
+      setAuthRequiredNotice(true);
+      return;
+    }
+
     setGeneratingNew(true);
     setReviewError(null);
+    setAuthRequiredNotice(false);
     try {
+      const idToken = await currentUser.getIdToken();
       const resp = await fetch('/api/generate-exercise', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${idToken}`,
+        },
         body: JSON.stringify({ baseActivity: activity }),
       });
+      if (resp.status === 401) {
+        setAuthRequiredNotice(true);
+        return;
+      }
       if (!resp.ok) {
         const errBody = await resp.json().catch(() => ({}));
         throw new Error(errBody.error || 'No se pudo generar un nuevo ejercicio.');
@@ -143,12 +175,53 @@ export function ActivityWorkspaceView({
     studentWorkSummary: string
   ) => {
     const nextAttemptNum = attemptCount + 1;
+    const currentUser = auth.currentUser;
+
+    // Exception: Word quizzes (W0, W9) are graded by code and work without sign-in
+    if (activity.tipo === 'word_quiz' && (!isSignedIn || !currentUser)) {
+      const passedCount = validationReport.items.filter((i) => i.cumple).length;
+      const totalCount = validationReport.items.length;
+      const approved = Boolean(validationReport.allObjectivePass);
+      const score = approved ? 100 : validationReport.objectiveScore;
+
+      const localQuizResult: TutorReviewResult = {
+        puntaje: score,
+        aprobado: approved,
+        criterios: validationReport.items.map((item) => ({
+          nombre: item.criterio,
+          cumple: item.cumple,
+          pista: item.cumple
+            ? '¡Excelente! Respondiste esta pregunta correctamente.'
+            : item.detalle.replace(/^Pendiente por corregir\.\s*Pista pedagógica:\s*/i, ''),
+        })),
+        comentario_general: approved
+          ? '¡Excelente trabajo! Respondiste todas las preguntas correctamente y desbloqueaste el siguiente nivel.'
+          : `Llevas ${passedCount} de ${totalCount} preguntas dominadas. Revisa las pistas y vuelve a intentarlo hasta lograr el 100%.`,
+      };
+
+      setLastAttemptNumber(nextAttemptNum);
+      setReviewResult(localQuizResult);
+      await onReviewCompleted(activity, localQuizResult, nextAttemptNum);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    if (!isSignedIn || !currentUser) {
+      setAuthRequiredNotice(true);
+      return;
+    }
+
     setReviewing(true);
     setReviewError(null);
+    setAuthRequiredNotice(false);
     try {
+      const idToken = await currentUser.getIdToken();
       const resp = await fetch('/api/review', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${idToken}`,
+        },
         body: JSON.stringify({
           activity,
           validationReport,
@@ -157,6 +230,11 @@ export function ActivityWorkspaceView({
           failedCriterionCounts,
         }),
       });
+
+      if (resp.status === 401) {
+        setAuthRequiredNotice(true);
+        return;
+      }
 
       if (!resp.ok) {
         const errData = await resp.json().catch(() => ({}));
@@ -275,9 +353,14 @@ export function ActivityWorkspaceView({
 
           <button
             type="button"
-            disabled={generatingNew}
+            disabled={generatingNew || !isSignedIn}
+            title={
+              !isSignedIn
+                ? 'Inicia sesión con Google para generar un nuevo ejercicio con IA'
+                : undefined
+            }
             onClick={() => void handleGenerateNewExercise()}
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-[#0F4C5C] bg-[#EDF5F7] hover:bg-[#DDEBEF] disabled:opacity-60 rounded-lg transition-colors whitespace-nowrap cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-[#0F4C5C] bg-[#EDF5F7] hover:bg-[#DDEBEF] disabled:opacity-50 disabled:cursor-not-allowed rounded-lg transition-colors whitespace-nowrap cursor-pointer"
           >
             {generatingNew ? (
               <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -297,6 +380,9 @@ export function ActivityWorkspaceView({
           moduleId={activity.modulo}
           hasNextLevel={hasNextLevel}
           nextLevelTitle={nextLevelTitle}
+          isSignedIn={isSignedIn}
+          authLoading={authLoading}
+          onSignIn={onSignIn}
           onRetry={() => {
             setReviewResult(null);
             setMobileTab('trabajo');
@@ -542,6 +628,29 @@ export function ActivityWorkspaceView({
                 </div>
               )}
 
+              {/* Sign-in required banner when logged out (for AI-reviewed activities) or after a 401 */}
+              {((!isSignedIn && activity.tipo !== 'word_quiz') || authRequiredNotice) && (
+                <div className="bg-[#EDF5F7]/80 border border-[#0F4C5C]/25 rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div className="space-y-0.5 text-sm">
+                    <p className="font-semibold text-slate-900">
+                      Inicia sesión con Google para que el tutor IA revise tu trabajo.
+                    </p>
+                    <p className="text-xs text-slate-600">
+                      Tu cuenta también guarda tu progreso y desbloqueos en la nube.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    disabled={authLoading}
+                    onClick={onSignIn}
+                    className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-[#0F4C5C] hover:bg-[#0B3744] disabled:opacity-60 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  >
+                    <LogIn className="w-4 h-4" />
+                    <span>{authLoading ? 'Conectando...' : 'Iniciar sesión con Google'}</span>
+                  </button>
+                </div>
+              )}
+
               {/* Submit / Review Action Bar (hidden for interactive word_quiz which submits on round end) */}
               {activity.tipo !== 'word_quiz' && (
                 <div className="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -550,19 +659,21 @@ export function ActivityWorkspaceView({
                       ¿Terminaste tu trabajo?
                     </p>
                     <p className="tabular-nums">
-                      {attemptCount === 0
-                        ? activity.modulo === 'word'
-                          ? 'Inspeccionaremos tu archivo .docx real y el tutor IA te entregará pistas personalizadas.'
-                          : 'Validaremos tus cálculos y el tutor IA te entregará pistas personalizadas.'
-                        : `Próximo intento: #${attemptCount + 1}. Corrige según las pistas anteriores y vuelve a revisar.`}
+                      {!isSignedIn
+                        ? 'Inicia sesión con Google para habilitar la revisión con el tutor IA.'
+                        : attemptCount === 0
+                          ? activity.modulo === 'word'
+                            ? 'Inspeccionaremos tu archivo .docx real y el tutor IA te entregará pistas personalizadas.'
+                            : 'Validaremos tus cálculos y el tutor IA te entregará pistas personalizadas.'
+                          : `Próximo intento: #${attemptCount + 1}. Corrige según las pistas anteriores y vuelve a revisar.`}
                     </p>
                   </div>
 
                   <button
                     type="button"
-                    disabled={reviewing}
+                    disabled={reviewing || !isSignedIn}
                     onClick={() => void handleReviewSubmit()}
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-[#0F4C5C] hover:bg-[#0B3744] disabled:opacity-60 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-[#0F4C5C] hover:bg-[#0B3744] disabled:opacity-50 disabled:cursor-not-allowed rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     {reviewing ? (
                       <>

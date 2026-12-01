@@ -10,6 +10,9 @@ interface ReviewResultPanelProps {
   moduleId?: ModuleId;
   hasNextLevel: boolean;
   nextLevelTitle?: string;
+  isSignedIn?: boolean;
+  authLoading?: boolean;
+  onSignIn?: () => void;
   onRetry: () => void;
   onNextLevel: () => void;
   onGenerateNew: () => void;
@@ -22,6 +25,9 @@ export function ReviewResultPanel({
   moduleId,
   hasNextLevel,
   nextLevelTitle,
+  isSignedIn = true,
+  authLoading = false,
+  onSignIn,
   onRetry,
   onNextLevel,
   onGenerateNew,
@@ -157,13 +163,28 @@ export function ReviewResultPanel({
             )}
             <button
               type="button"
-              disabled={generatingNew}
+              disabled={generatingNew || !isSignedIn}
+              title={
+                !isSignedIn
+                  ? 'Inicia sesión con Google para generar un nuevo ejercicio con IA'
+                  : undefined
+              }
               onClick={onGenerateNew}
-              className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-[#0F4C5C] bg-[#EDF5F7] hover:bg-[#DDEBEF] disabled:opacity-50 rounded-lg transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-[#0F4C5C] bg-[#EDF5F7] hover:bg-[#DDEBEF] disabled:opacity-50 disabled:cursor-not-allowed rounded-lg transition-colors cursor-pointer"
             >
               <Sparkles className="w-4 h-4" />
               <span>{generatingNew ? 'Generando ejercicio...' : 'Practicar con un ejercicio nuevo'}</span>
             </button>
+            {!isSignedIn && onSignIn && (
+              <button
+                type="button"
+                disabled={authLoading}
+                onClick={onSignIn}
+                className="text-xs font-medium text-[#0F4C5C] hover:underline cursor-pointer"
+              >
+                Inicia sesión con Google para generar ejercicios con IA
+              </button>
+            )}
           </>
         ) : (
           <button

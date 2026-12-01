@@ -231,6 +231,9 @@ function PracticaAdministrativaApp() {
             }
             hasNextLevel={Boolean(getNextLevelInModule(view.activity))}
             nextLevelTitle={getNextLevelInModule(view.activity)?.titulo}
+            isSignedIn={Boolean(user)}
+            authLoading={authLoading}
+            onSignIn={() => void handleSignIn()}
             onBackToMap={() => setView({ screen: 'mapa', moduleId: view.moduleId })}
             onGoToNextLevel={() => {
               const next = getNextLevelInModule(view.activity);

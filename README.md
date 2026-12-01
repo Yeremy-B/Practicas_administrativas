@@ -32,18 +32,19 @@ Basado en el material de **Fundación TACAL**:
 
 ## 🤖 Cómo funciona la revisión con el tutor IA
 
-1. **Validación objetiva por código primero:** antes de consultar a Gemini, JavaScript verifica los criterios objetivos (cuadratura Debe = Haber, clasificación exacta, resultados y fórmulas de Excel con tolerancia de redondeo, o propiedades reales del `.docx`).
-2. **Retroalimentación guiada por IA:** Gemini recibe el reporte de validación como verdad base, evalúa los criterios interpretativos (como glosas o redacción formal) y redacta pistas pedagógicas en español de Chile.
-3. **Nunca entrega la respuesta:** el tutor no revela el valor exacto, la cuenta correcta, la medida exacta ni la fórmula completa; hace preguntas o indica qué concepto o pestaña revisar.
-4. **Pistas progresivas:** tras 3 intentos fallidos en un mismo criterio, la orientación se vuelve más concreta sin regalar la solución.
-5. **Avance al 100% y práctica extra:** al aprobar con 100 puntos se muestra celebración con confeti y se desbloquea el siguiente nivel. Además, cada actividad permite descargar sus instrucciones en PDF (sin pauta de solución) y generar ejercicios nuevos de práctica con IA.
+1. **Inicio de sesión con Google:** para usar la revisión con el tutor IA y generar ejercicios nuevos se requiere iniciar sesión con Google (autenticación verificada en el servidor con Firebase Admin). **Excepción:** los cuestionarios interactivos de Word (`W0` y `W9`) se corrigen localmente por código y funcionan sin cuenta.
+2. **Validación objetiva por código primero:** antes de consultar a Gemini, JavaScript verifica los criterios objetivos (cuadratura Debe = Haber, clasificación exacta, resultados y fórmulas de Excel con tolerancia de redondeo, o propiedades reales del `.docx`).
+3. **Retroalimentación guiada por IA:** Gemini recibe el reporte de validación como verdad base, evalúa los criterios interpretativos (como glosas o redacción formal) y redacta pistas pedagógicas en español de Chile.
+4. **Nunca entrega la respuesta:** el tutor no revela el valor exacto, la cuenta correcta, la medida exacta ni la fórmula completa; hace preguntas o indica qué concepto o pestaña revisar.
+5. **Pistas progresivas:** tras 3 intentos fallidos en un mismo criterio, la orientación se vuelve más concreta sin regalar la solución.
+6. **Avance al 100% y práctica extra:** al aprobar con 100 puntos se muestra celebración con confeti y se desbloquea el siguiente nivel. Además, cada actividad permite descargar sus instrucciones en PDF (sin pauta de solución) y generar ejercicios nuevos de práctica con IA.
 
 ---
 
 ## 🛠️ Tecnologías utilizadas
 
 - **Frontend:** React 19, TypeScript, Vite 8, Tailwind CSS 4, Lucide React, Motion, Canvas Confetti.
-- **Backend:** Express, `express-rate-limit` (límite de 30 solicitudes cada 15 minutos por IP en las rutas de IA), `tsx`.
+- **Backend:** Express, `firebase-admin` (verificación de tokens de Firebase Auth en `/api/review` y `/api/generate-exercise`), `express-rate-limit` (límite de 30 solicitudes cada 15 minutos por usuario), `tsx`.
 - **IA:** Google Gemini API mediante `@google/genai` (ejecutada exclusivamente en el servidor).
 - **Persistencia y autenticación:** Firebase Authentication (Google) y Cloud Firestore con respaldo automático en `localStorage`.
 - **Procesamiento de documentos:**

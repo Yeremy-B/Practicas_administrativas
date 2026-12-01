@@ -1,13 +1,74 @@
 import 'dotenv/config';
 import express from 'express';
 import rateLimit from 'express-rate-limit';
+import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { getApp, getApps, initializeApp } from 'firebase-admin/app';
+import { getAuth } from 'firebase-admin/auth';
 import { GoogleGenAI, Type } from '@google/genai';
 import type { Activity, CodeValidationReport, TutorReviewResult } from './src/types.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+
+const firebaseConfigPath = path.resolve(__dirname, 'firebase-applet-config.json');
+const firebaseConfig = JSON.parse(fs.readFileSync(firebaseConfigPath, 'utf-8')) as {
+  projectId?: string;
+};
+if (!firebaseConfig.projectId) {
+  throw new Error('Falta projectId en firebase-applet-config.json.');
+}
+
+const firebaseAdminApp = getApps().length
+  ? getApp()
+  : initializeApp({ projectId: firebaseConfig.projectId });
+const adminAuth = getAuth(firebaseAdminApp);
+
+interface AuthenticatedRequest extends express.Request {
+  uid?: string;
+}
+
+const AUTH_REQUIRED_ERROR = 'Debes iniciar sesión con Google para usar el tutor IA.';
+
+const VALID_BASE_LEVEL_IDS = new Set([
+  'C1', 'C2', 'C3', 'C4',
+  'E1', 'E2', 'E3', 'E4', 'E5', 'E6', 'E7', 'E8', 'E9', 'E10',
+  'W0', 'W1', 'W2', 'W3', 'W4', 'W5', 'W6', 'W7', 'W8', 'W9',
+]);
+
+function isValidActivityId(id: unknown): id is string {
+  if (typeof id !== 'string') return false;
+  if (VALID_BASE_LEVEL_IDS.has(id)) return true;
+  const genMatch = id.match(/^([CEW]\d+)_gen_[a-z0-9]+$/i);
+  return Boolean(genMatch && VALID_BASE_LEVEL_IDS.has(genMatch[1].toUpperCase()));
+}
+
+async function requireAuth(
+  req: AuthenticatedRequest,
+  res: express.Response,
+  next: express.NextFunction
+): Promise<void> {
+  const authHeader = req.headers.authorization;
+  if (!authHeader || !authHeader.startsWith('Bearer ')) {
+    res.status(401).json({ error: AUTH_REQUIRED_ERROR });
+    return;
+  }
+
+  const token = authHeader.slice('Bearer '.length).trim();
+  if (!token) {
+    res.status(401).json({ error: AUTH_REQUIRED_ERROR });
+    return;
+  }
+
+  try {
+    const decoded = await adminAuth.verifyIdToken(token);
+    req.uid = decoded.uid;
+    next();
+  } catch {
+    res.status(401).json({ error: AUTH_REQUIRED_ERROR });
+  }
+}
 
 const app = express();
 app.set('trust proxy', 1);
@@ -18,6 +79,10 @@ const aiRateLimiter = rateLimit({
   limit: 30,
   standardHeaders: 'draft-8',
   legacyHeaders: false,
+  keyGenerator: (req) => {
+    const uid = (req as AuthenticatedRequest).uid;
+    return uid ? `uid:${uid}` : 'anonymous';
+  },
   message: {
     error:
       'Has superado el límite de solicitudes al tutor IA (30 cada 15 minutos). Espera unos minutos e intenta nuevamente.',
@@ -104,7 +169,7 @@ function normalizeSimple(s: string): string {
     .replace(/[\u0300-\u036f]/g, '');
 }
 
-app.post('/api/review', aiRateLimiter, async (req, res) => {
+app.post('/api/review', requireAuth, aiRateLimiter, async (req, res) => {
   try {
     const {
       activity,
@@ -113,15 +178,36 @@ app.post('/api/review', aiRateLimiter, async (req, res) => {
       attemptNumber,
       failedCriterionCounts,
     } = req.body as {
-      activity: Activity;
-      validationReport: CodeValidationReport;
-      studentWorkSummary: string;
-      attemptNumber: number;
+      activity?: Activity;
+      validationReport?: CodeValidationReport;
+      studentWorkSummary?: unknown;
+      attemptNumber?: unknown;
       failedCriterionCounts?: Record<string, number>;
     };
 
-    if (!activity || !validationReport) {
+    if (!activity || typeof activity !== 'object' || !validationReport || typeof validationReport !== 'object') {
       res.status(400).json({ error: 'Faltan datos de la actividad o de la validación.' });
+      return;
+    }
+
+    if (!isValidActivityId(activity.id)) {
+      res.status(400).json({ error: 'El identificador de la actividad no es válido.' });
+      return;
+    }
+
+    if (typeof studentWorkSummary !== 'string') {
+      res.status(400).json({ error: 'El resumen del trabajo enviado debe ser texto.' });
+      return;
+    }
+
+    if (
+      typeof attemptNumber !== 'number' ||
+      !Number.isFinite(attemptNumber) ||
+      !Number.isInteger(attemptNumber) ||
+      attemptNumber < 1 ||
+      attemptNumber > 500
+    ) {
+      res.status(400).json({ error: 'El número de intento debe ser un número entero entre 1 y 500.' });
       return;
     }
 
@@ -306,11 +392,15 @@ INSTRUCCIONES DE EVALUACIÓN:
  * Generates a brand-new Chilean practice exercise modeled on the base activity,
  * then deterministically computes numeric solutions in JavaScript.
  */
-app.post('/api/generate-exercise', aiRateLimiter, async (req, res) => {
+app.post('/api/generate-exercise', requireAuth, aiRateLimiter, async (req, res) => {
   try {
-    const { baseActivity } = req.body as { baseActivity: Activity };
-    if (!baseActivity) {
+    const { baseActivity } = req.body as { baseActivity?: Activity };
+    if (!baseActivity || typeof baseActivity !== 'object') {
       res.status(400).json({ error: 'Falta la actividad base de referencia.' });
+      return;
+    }
+    if (!isValidActivityId(baseActivity.id)) {
+      res.status(400).json({ error: 'El identificador de la actividad base no es válido.' });
       return;
     }
 

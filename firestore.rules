@@ -32,11 +32,15 @@ service cloud.firestore {
       return resource.data;
     }
 
-    // Pillar 5: Total Array Guarding (bounded size + element type check)
+    // Pillar 5: Total Array Guarding (bounded size + exact level ID allowlist)
     function isValidLevelList(arr) {
       return arr is list
         && arr.size() <= 40
-        && (arr.size() == 0 || (arr[0] is string && arr[0].size() >= 1 && arr[0].size() <= 64));
+        && arr.hasOnly([
+          'C1', 'C2', 'C3', 'C4',
+          'E1', 'E2', 'E3', 'E4', 'E5', 'E6', 'E7', 'E8', 'E9', 'E10',
+          'W0', 'W1', 'W2', 'W3', 'W4', 'W5', 'W6', 'W7', 'W8', 'W9'
+        ]);
     }
 
     // Pillar 2: Validation Blueprint for UserProgress

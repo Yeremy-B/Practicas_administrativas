@@ -100,23 +100,29 @@ Basado en el material de **Fundación TACAL**:
 ## 🚀 Instalación y ejecución
 
 ### Requisitos previos
-- Node.js 20 o superior.
+- Node.js 20 o superior (el servidor se ejecuta con tsx).
 - Una clave de API de Google Gemini (`GEMINI_API_KEY`).
 
 ### Pasos
 
-1. **Instalar dependencias:**
+1. **Clonar el repositorio:**
+   ```bash
+   git clone https://github.com/Yeremy-B/Practicas_administrativas.git
+   cd Practicas_administrativas
+   ```
+
+2. **Instalar dependencias:**
    ```bash
    npm install
    ```
 
-2. **Configurar variables de entorno:**
+3. **Configurar variables de entorno:**
    Crea un archivo `.env` en la raíz del proyecto tomando como base `.env.example`:
    ```env
    GEMINI_API_KEY="TU_CLAVE_DE_GEMINI"
    ```
 
-3. **Ejecutar en modo desarrollo:**
+4. **Ejecutar en modo desarrollo:**
    ```bash
    npm run dev
    ```

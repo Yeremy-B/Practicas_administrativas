@@ -1,10 +1,12 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { onAuthStateChanged, type User } from 'firebase/auth';
 import actividadesData from '../actividades.json';
 import type { Activity, AttemptRecord, LocalProgressState, ModuleId, TutorReviewResult } from './types';
 import { auth, signInWithGoogle, signOutUser } from './lib/firebase';
 import {
+  hasMeaningfulProgress,
   loadLocalProgress,
+  mergeAnonProgressIntoAccount,
   persistAttemptToFirestore,
   saveLocalProgress,
   syncProgressFromFirestore,
@@ -25,29 +27,83 @@ type AppView =
   | { screen: 'actividad'; moduleId: ModuleId; activity: Activity }
   | { screen: 'progreso' };
 
+type SyncStatus = 'idle' | 'syncing' | 'synced' | 'error';
+
 function PracticaAdministrativaApp() {
   const [view, setView] = useState<AppView>({ screen: 'inicio' });
-  const [progress, setProgress] = useState<LocalProgressState>(() => loadLocalProgress());
+  const [progress, setProgress] = useState<LocalProgressState>(() => loadLocalProgress(null));
   const [user, setUser] = useState<User | null>(null);
   const [authLoading, setAuthLoading] = useState<boolean>(false);
   const [authBannerError, setAuthBannerError] = useState<string | null>(null);
+  const [syncStatus, setSyncStatus] = useState<SyncStatus>('idle');
+  const [pendingAnonMigration, setPendingAnonMigration] = useState<LocalProgressState | null>(null);
+  const [migratingAnon, setMigratingAnon] = useState<boolean>(false);
+  const authEpochRef = useRef<number>(0);
 
-  // Listen to Firebase Auth state & sync Firestore when signed in
+  // Listen to Firebase Auth state & sync Firestore strictly per user UID
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
+      const epoch = ++authEpochRef.current;
       setUser(firebaseUser);
-      if (firebaseUser) {
-        try {
-          const currentLocal = loadLocalProgress();
-          const synced = await syncProgressFromFirestore(firebaseUser, currentLocal);
-          setProgress(synced);
-        } catch (err) {
-          console.error('Error sincronizando con Firestore:', err);
-        }
+
+      if (!firebaseUser) {
+        // Signed out: stop showing the user's progress and return to anonymous progress
+        setPendingAnonMigration(null);
+        setSyncStatus('idle');
+        setProgress(loadLocalProgress(null));
+        return;
+      }
+
+      // Signed in: load ONLY this user's own local cache first (never another user's or anon)
+      const userLocal = loadLocalProgress(firebaseUser.uid);
+      setProgress(userLocal);
+      setSyncStatus('syncing');
+
+      // Offer opt-in migration if there is meaningful anonymous progress
+      const anonProgress = loadLocalProgress(null);
+      if (hasMeaningfulProgress(anonProgress)) {
+        setPendingAnonMigration(anonProgress);
+      } else {
+        setPendingAnonMigration(null);
+      }
+
+      try {
+        const synced = await syncProgressFromFirestore(firebaseUser, userLocal);
+        if (authEpochRef.current !== epoch) return;
+        setProgress(synced);
+        setSyncStatus('synced');
+      } catch (err) {
+        console.error('Error sincronizando con Firestore:', err);
+        if (authEpochRef.current !== epoch) return;
+        setSyncStatus('error');
       }
     });
     return () => unsubscribe();
   }, []);
+
+  const handleAcceptAnonMigration = async () => {
+    if (!user || !pendingAnonMigration) return;
+    setMigratingAnon(true);
+    setSyncStatus('syncing');
+    try {
+      const merged = await mergeAnonProgressIntoAccount(user, progress, pendingAnonMigration);
+      setProgress(merged);
+      setPendingAnonMigration(null);
+      setSyncStatus('synced');
+    } catch (err) {
+      console.error('Error migrando avance anónimo a Firestore:', err);
+      // Local merge + anon cleanup already ran; reload user's local cache and mark sync error
+      setProgress(loadLocalProgress(user.uid));
+      setPendingAnonMigration(null);
+      setSyncStatus('error');
+    } finally {
+      setMigratingAnon(false);
+    }
+  };
+
+  const handleDeclineAnonMigration = () => {
+    setPendingAnonMigration(null);
+  };
 
   const handleSignIn = async () => {
     setAuthLoading(true);
@@ -149,9 +205,10 @@ function PracticaAdministrativaApp() {
     };
 
     setProgress(updatedState);
-    saveLocalProgress(updatedState);
+    saveLocalProgress(updatedState, user?.uid ?? null);
 
     if (user) {
+      setSyncStatus('syncing');
       try {
         await persistAttemptToFirestore(
           user,
@@ -159,8 +216,10 @@ function PracticaAdministrativaApp() {
           updatedState.unlockedLevels,
           updatedState.completedLevels
         );
+        setSyncStatus('synced');
       } catch (err) {
         console.error('Error guardando intento en Firestore:', err);
+        setSyncStatus('error');
       }
     }
   };
@@ -187,6 +246,34 @@ function PracticaAdministrativaApp() {
             >
               Cerrar
             </button>
+          </div>
+        </div>
+      )}
+
+      {user && pendingAnonMigration && (
+        <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 pt-4">
+          <div className="bg-[#EDF5F7] border border-[#0F4C5C]/25 text-slate-900 text-xs sm:text-sm px-4 py-3 rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <p className="font-medium">
+              ¿Quieres agregar a tu cuenta el avance que hiciste sin iniciar sesión?
+            </p>
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                disabled={migratingAnon}
+                onClick={() => void handleAcceptAnonMigration()}
+                className="px-3.5 py-1.5 text-xs font-semibold text-white bg-[#0F4C5C] hover:bg-[#0B3744] disabled:opacity-60 rounded-md transition-colors cursor-pointer"
+              >
+                {migratingAnon ? 'Agregando…' : 'Sí, agregar a mi cuenta'}
+              </button>
+              <button
+                type="button"
+                disabled={migratingAnon}
+                onClick={handleDeclineAnonMigration}
+                className="px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:border-slate-300 disabled:opacity-60 rounded-md transition-colors cursor-pointer"
+              >
+                No, mantener separado
+              </button>
+            </div>
           </div>
         </div>
       )}
@@ -265,9 +352,21 @@ function PracticaAdministrativaApp() {
       <footer className="border-t border-slate-200 bg-white mt-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
           <span>Práctica Administrativa · Curso Asistente Administrativo Contable (Chile)</span>
-          <span>
+          <span
+            className={
+              user && syncStatus === 'error'
+                ? 'text-amber-700 font-medium'
+                : user && syncStatus === 'synced'
+                  ? 'text-emerald-700 font-medium'
+                  : 'text-slate-500'
+            }
+          >
             {user
-              ? `Progreso sincronizado en la nube (${user.displayName || 'Cuenta Google'})`
+              ? syncStatus === 'error'
+                ? 'Error al sincronizar (tu avance está guardado en este navegador)'
+                : syncStatus === 'synced'
+                  ? 'Sincronizado'
+                  : 'Sincronizando…'
               : 'Progreso guardado localmente en este navegador'}
           </span>
         </div>

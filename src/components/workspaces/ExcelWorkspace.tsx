@@ -54,16 +54,16 @@ export function ExcelWorkspace({
   const handleFileUpload = async (file: File | undefined) => {
     if (!file) return;
     setUploadError(null);
-    if (!file.name.toLowerCase().endsWith('.xlsx') && !file.name.toLowerCase().endsWith('.xls')) {
-      setUploadError('Por favor sube un archivo Excel válido (.xlsx).');
-      return;
-    }
     try {
       const parsed = await parseUploadedExcelFile(file);
       onUploadedWorkbookChange(parsed);
     } catch (err) {
       console.error(err);
-      setUploadError('No pudimos leer el archivo .xlsx. Asegúrate de guardarlo en formato Libro de Excel (.xlsx).');
+      setUploadError(
+        err instanceof Error && err.message
+          ? err.message
+          : 'No se pudo leer el archivo. Verifica que sea un Excel válido.'
+      );
     }
   };
 

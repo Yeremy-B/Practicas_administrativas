@@ -697,20 +697,49 @@ export function downloadExcelTemplate(activity: Activity): void {
   XLSX.writeFile(wb, `Practica_Administrativa_${safeId}.xlsx`);
 }
 
+const MAX_EXCEL_FILE_SIZE_BYTES = 5 * 1024 * 1024; // 5 MB
+
 /**
- * Parses an uploaded .xlsx file using SheetJS, preserving formulas (cell.f) and values (cell.v).
+ * Parses an uploaded .xlsx or .xls file using SheetJS, preserving formulas (cell.f) and values (cell.v).
  */
 export async function parseUploadedExcelFile(file: File): Promise<ParsedExcelWorkbook> {
-  const buffer = await file.arrayBuffer();
-  const workbook = XLSX.read(buffer, {
-    type: 'array',
-    cellFormula: true,
-    cellNF: true,
-    cellStyles: false,
-  });
+  if (file.size > MAX_EXCEL_FILE_SIZE_BYTES) {
+    throw new Error('El archivo es demasiado grande (máximo 5 MB).');
+  }
 
-  const firstSheetName = workbook.SheetNames[0];
-  const firstSheet = workbook.Sheets[firstSheetName];
+  const lowerName = (file.name || '').toLowerCase();
+  if (!lowerName.endsWith('.xlsx') && !lowerName.endsWith('.xls')) {
+    throw new Error('Solo se aceptan archivos Excel (.xlsx o .xls).');
+  }
+
+  const invalidFileMessage = 'No se pudo leer el archivo. Verifica que sea un Excel válido.';
+
+  let workbook: XLSX.WorkBook;
+  try {
+    const buffer = await file.arrayBuffer();
+    const bytes = new Uint8Array(buffer);
+    if (bytes.length === 0) {
+      throw new Error(invalidFileMessage);
+    }
+    // Real .xlsx files are ZIP archives starting with "PK" (0x50 0x4B)
+    if (lowerName.endsWith('.xlsx') && (bytes.length < 4 || bytes[0] !== 0x50 || bytes[1] !== 0x4b)) {
+      throw new Error(invalidFileMessage);
+    }
+    workbook = XLSX.read(buffer, {
+      type: 'array',
+      cellFormula: true,
+      cellNF: true,
+      cellStyles: false,
+    });
+  } catch {
+    throw new Error(invalidFileMessage);
+  }
+
+  const firstSheetName = workbook?.SheetNames?.[0];
+  const firstSheet = firstSheetName ? workbook.Sheets?.[firstSheetName] : undefined;
+  if (!firstSheetName || !firstSheet) {
+    throw new Error(invalidFileMessage);
+  }
   const cells: Record<string, ParsedExcelCell> = {};
   const allTextAndNumbers: (string | number)[] = [];
   let hasExcelTable = false;

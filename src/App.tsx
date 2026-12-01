@@ -82,7 +82,7 @@ function PracticaAdministrativaApp() {
   }, []);
 
   const handleAcceptAnonMigration = async () => {
-    if (!user || !pendingAnonMigration) return;
+    if (!user || !pendingAnonMigration || syncStatus === 'syncing') return;
     setMigratingAnon(true);
     setSyncStatus('syncing');
     try {
@@ -102,6 +102,7 @@ function PracticaAdministrativaApp() {
   };
 
   const handleDeclineAnonMigration = () => {
+    if (syncStatus === 'syncing') return;
     setPendingAnonMigration(null);
   };
 
@@ -224,6 +225,11 @@ function PracticaAdministrativaApp() {
     }
   };
 
+  const isSyncing = syncStatus === 'syncing';
+  const showAnonMigrationBanner = Boolean(
+    user && pendingAnonMigration && (syncStatus === 'synced' || syncStatus === 'error')
+  );
+
   return (
     <div className="min-h-screen flex flex-col bg-[#F6F8F9] text-slate-900">
       <TopBar
@@ -250,7 +256,7 @@ function PracticaAdministrativaApp() {
         </div>
       )}
 
-      {user && pendingAnonMigration && (
+      {showAnonMigrationBanner && (
         <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 pt-4">
           <div className="bg-[#EDF5F7] border border-[#0F4C5C]/25 text-slate-900 text-xs sm:text-sm px-4 py-3 rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <p className="font-medium">
@@ -259,7 +265,7 @@ function PracticaAdministrativaApp() {
             <div className="flex items-center gap-2 shrink-0">
               <button
                 type="button"
-                disabled={migratingAnon}
+                disabled={migratingAnon || isSyncing}
                 onClick={() => void handleAcceptAnonMigration()}
                 className="px-3.5 py-1.5 text-xs font-semibold text-white bg-[#0F4C5C] hover:bg-[#0B3744] disabled:opacity-60 rounded-md transition-colors cursor-pointer"
               >
@@ -267,7 +273,7 @@ function PracticaAdministrativaApp() {
               </button>
               <button
                 type="button"
-                disabled={migratingAnon}
+                disabled={migratingAnon || isSyncing}
                 onClick={handleDeclineAnonMigration}
                 className="px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:border-slate-300 disabled:opacity-60 rounded-md transition-colors cursor-pointer"
               >

@@ -40,7 +40,7 @@ const VALID_BASE_LEVEL_IDS = new Set([
 function isValidActivityId(id: unknown): id is string {
   if (typeof id !== 'string') return false;
   if (VALID_BASE_LEVEL_IDS.has(id)) return true;
-  const genMatch = id.match(/^([CEW]\d+)_gen_[a-z0-9]+$/i);
+  const genMatch = id.match(/^([CEW]\d+)(_gen_[a-z0-9]+)+$/i);
   return Boolean(genMatch && VALID_BASE_LEVEL_IDS.has(genMatch[1].toUpperCase()));
 }
 
@@ -404,6 +404,7 @@ app.post('/api/generate-exercise', requireAuth, aiRateLimiter, async (req, res) 
       return;
     }
 
+    const rootLevelId = baseActivity.id.split('_gen_')[0];
     const ai = getGeminiClient();
 
     const stylePrompt = `Eres un docente chileno de "Asistente Administrativo Contable".
@@ -485,8 +486,8 @@ En "categoria" indica exactamente uno de: "Activo", "Pasivo", "Pérdida", "Ganan
 
       const generatedActivity: Activity = {
         ...baseActivity,
-        id: `${baseActivity.id}_gen_${Date.now().toString(36)}`,
-        baseId: baseActivity.baseId || baseActivity.id,
+        id: `${rootLevelId}_gen_${Date.now().toString(36)}`,
+        baseId: baseActivity.baseId || rootLevelId,
         isGenerated: true,
         titulo: gen.titulo,
         objetivo: gen.objetivo,
@@ -575,8 +576,8 @@ Devuelve los montos netos numéricos exactos; el código calculará el IVA 19% y
 
       const generatedActivity: Activity = {
         ...baseActivity,
-        id: `${baseActivity.id}_gen_${Date.now().toString(36)}`,
-        baseId: baseActivity.baseId || baseActivity.id,
+        id: `${rootLevelId}_gen_${Date.now().toString(36)}`,
+        baseId: baseActivity.baseId || rootLevelId,
         isGenerated: true,
         titulo: gen.titulo,
         objetivo: gen.objetivo,
@@ -703,8 +704,8 @@ Genera una empresa chilena y 6 trabajadores chilenos nuevos (nombre, cargo, suel
       if (baseActivity.tipo === 'remuneraciones') {
         const generatedActivity: Activity = {
           ...baseActivity,
-          id: `${baseActivity.id}_gen_${Date.now().toString(36)}`,
-          baseId: baseActivity.baseId || baseActivity.id,
+          id: `${rootLevelId}_gen_${Date.now().toString(36)}`,
+          baseId: baseActivity.baseId || rootLevelId,
           isGenerated: true,
           titulo: gen.titulo,
           objetivo: gen.objetivo,
@@ -756,8 +757,8 @@ Genera una empresa chilena y 6 trabajadores chilenos nuevos (nombre, cargo, suel
         ];
         const generatedActivity: Activity = {
           ...baseActivity,
-          id: `${baseActivity.id}_gen_${Date.now().toString(36)}`,
-          baseId: baseActivity.baseId || baseActivity.id,
+          id: `${rootLevelId}_gen_${Date.now().toString(36)}`,
+          baseId: baseActivity.baseId || rootLevelId,
           isGenerated: true,
           titulo: gen.titulo,
           objetivo: gen.objetivo,
@@ -850,8 +851,8 @@ Para cada pregunta entrega una pista pedagógica que guíe sin revelar la altern
 
         const generatedQuiz: Activity = {
           ...baseActivity,
-          id: `${baseActivity.id}_gen_${Date.now().toString(36)}`,
-          baseId: baseActivity.baseId || baseActivity.id,
+          id: `${rootLevelId}_gen_${Date.now().toString(36)}`,
+          baseId: baseActivity.baseId || rootLevelId,
           isGenerated: true,
           tipo: 'word_quiz',
           titulo: gen.titulo,
@@ -923,8 +924,8 @@ Incluye instrucciones paso a paso claras (4 a 6 pasos), 3 a 5 párrafos breves p
 
       const generatedActivity: Activity = {
         ...baseActivity,
-        id: `${baseActivity.id}_gen_${Date.now().toString(36)}`,
-        baseId: baseActivity.baseId || baseActivity.id,
+        id: `${rootLevelId}_gen_${Date.now().toString(36)}`,
+        baseId: baseActivity.baseId || rootLevelId,
         isGenerated: true,
         tipo: 'word_docx',
         titulo: gen.titulo,
@@ -959,7 +960,7 @@ Incluye instrucciones paso a paso claras (4 a 6 pasos), 3 a 5 párrafos breves p
     }
 
     // Excel levels (E1, E2, E3, E4, E5, E6, E8, E9, E10) — generate fresh Chilean datasets and compute exact solutions in code!
-    const baseKey = baseActivity.baseId || baseActivity.id;
+    const baseKey = (baseActivity.baseId || rootLevelId).split('_gen_')[0];
     if (baseKey === 'E2') {
       const response = await ai.models.generateContent({
         model: MODEL_NAME,

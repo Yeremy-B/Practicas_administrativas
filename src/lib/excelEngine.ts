@@ -81,8 +81,8 @@ export function parseChileanNumber(raw: unknown): number | null {
     } else {
       s = s.replace(/,/g, '');
     }
-  } else if (/^\d{1,3}(\.\d{3})+$/.test(s)) {
-    // Chilean thousands dots like 100.000
+  } else if (/^[+-]?\d{1,3}(\.\d{3})+$/.test(s)) {
+    // Chilean thousands dots like 100.000, -2.000 or -1.234.567
     s = s.replace(/\./g, '');
   }
 

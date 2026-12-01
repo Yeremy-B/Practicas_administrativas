@@ -62,7 +62,24 @@ function buildQuizQuestions(activity: Activity): QuizQuestion[] {
   if (!spec) return [];
 
   if (spec.modo === 'fijo' && spec.preguntas && spec.preguntas.length > 0) {
-    return spec.preguntas;
+    return spec.preguntas.map((q) => {
+      const correctOption = q.alternativas.find((alt) => alt.letra === q.correcta);
+      const shuffledAlts = shuffleArray(q.alternativas);
+      const reassigned = shuffledAlts.map((alt, idx) => ({
+        letra: LETTERS[idx] ?? alt.letra,
+        texto: alt.texto,
+      }));
+      const newCorrectIdx = correctOption
+        ? shuffledAlts.findIndex((alt) => alt === correctOption)
+        : 0;
+      const newCorrecta = LETTERS[newCorrectIdx >= 0 ? newCorrectIdx : 0] ?? 'a';
+
+      return {
+        ...q,
+        alternativas: reassigned,
+        correcta: newCorrecta,
+      };
+    });
   }
 
   if (spec.modo === 'atajos_aleatorios' && spec.bancoAtajos && spec.bancoAtajos.length >= 4) {

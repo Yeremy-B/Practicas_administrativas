@@ -1,5 +1,6 @@
 import 'dotenv/config';
 import express from 'express';
+import rateLimit from 'express-rate-limit';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { GoogleGenAI, Type } from '@google/genai';
@@ -9,7 +10,19 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const app = express();
+app.set('trust proxy', 1);
 app.use(express.json({ limit: '4mb' }));
+
+const aiRateLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 30,
+  standardHeaders: 'draft-8',
+  legacyHeaders: false,
+  message: {
+    error:
+      'Has superado el límite de solicitudes al tutor IA (30 cada 15 minutos). Espera unos minutos e intenta nuevamente.',
+  },
+});
 
 const MODEL_NAME = 'gemini-4-hydrogen';
 
@@ -91,7 +104,7 @@ function normalizeSimple(s: string): string {
     .replace(/[\u0300-\u036f]/g, '');
 }
 
-app.post('/api/review', async (req, res) => {
+app.post('/api/review', aiRateLimiter, async (req, res) => {
   try {
     const {
       activity,
@@ -293,7 +306,7 @@ INSTRUCCIONES DE EVALUACIÓN:
  * Generates a brand-new Chilean practice exercise modeled on the base activity,
  * then deterministically computes numeric solutions in JavaScript.
  */
-app.post('/api/generate-exercise', async (req, res) => {
+app.post('/api/generate-exercise', aiRateLimiter, async (req, res) => {
   try {
     const { baseActivity } = req.body as { baseActivity: Activity };
     if (!baseActivity) {

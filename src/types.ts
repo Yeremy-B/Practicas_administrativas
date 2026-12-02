@@ -117,6 +117,8 @@ export interface Activity {
   id: string;
   baseId?: string;
   isGenerated?: boolean;
+  /** Firma HMAC del servidor para ejercicios generados por IA (no modificar en el cliente). */
+  firmaServidor?: string;
   opcional?: boolean;
   modulo: ModuleId;
   orden: number;

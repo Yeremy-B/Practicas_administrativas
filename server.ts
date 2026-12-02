@@ -7,7 +7,15 @@ import { fileURLToPath } from 'url';
 import { getApp, getApps, initializeApp } from 'firebase-admin/app';
 import { getAuth } from 'firebase-admin/auth';
 import { GoogleGenAI, Type } from '@google/genai';
-import type { Activity, CodeValidationReport, TutorReviewResult } from './src/types.ts';
+import type { Activity, TutorReviewResult } from './src/types.ts';
+import {
+  ActivityCatalog,
+  ActivitySigner,
+  getGeminiModel,
+  resolveActivityForReview,
+  sanitizeFailedCounts,
+  sanitizeValidationReport,
+} from './server/activities.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -31,17 +39,16 @@ interface AuthenticatedRequest extends express.Request {
 
 const AUTH_REQUIRED_ERROR = 'Debes iniciar sesión con Google para usar el tutor IA.';
 
-const VALID_BASE_LEVEL_IDS = new Set([
-  'C1', 'C2', 'C3', 'C4',
-  'E1', 'E2', 'E3', 'E4', 'E5', 'E6', 'E7', 'E8', 'E9', 'E10',
-  'W0', 'W1', 'W2', 'W3', 'W4', 'W5', 'W6', 'W7', 'W8', 'W9',
-]);
+const actividadesPath = path.resolve(__dirname, 'actividades.json');
+const actividadesData = JSON.parse(fs.readFileSync(actividadesPath, 'utf-8')) as { actividades: Activity[] };
+const catalog = new ActivityCatalog(actividadesData.actividades);
 
-function isValidActivityId(id: unknown): id is string {
-  if (typeof id !== 'string') return false;
-  if (VALID_BASE_LEVEL_IDS.has(id)) return true;
-  const genMatch = id.match(/^([CEW]\d+)(_gen_[a-z0-9]+)+$/i);
-  return Boolean(genMatch && VALID_BASE_LEVEL_IDS.has(genMatch[1].toUpperCase()));
+const { signer: activitySigner, ephemeral: ephemeralSigningSecret } = ActivitySigner.fromEnv();
+if (ephemeralSigningSecret) {
+  console.warn(
+    'ACTIVITY_SIGNING_SECRET no está configurada: se usará un secreto temporal. ' +
+      'Los ejercicios generados dejarán de ser válidos cuando el servidor se reinicie.'
+  );
 }
 
 async function requireAuth(
@@ -89,7 +96,7 @@ const aiRateLimiter = rateLimit({
   },
 });
 
-const MODEL_NAME = 'gemini-4-hydrogen';
+const MODEL_NAME = getGeminiModel();
 
 function getGeminiClient(): GoogleGenAI {
   const apiKey = process.env.GEMINI_API_KEY;
@@ -171,29 +178,30 @@ function normalizeSimple(s: string): string {
 
 app.post('/api/review', requireAuth, aiRateLimiter, async (req, res) => {
   try {
-    const {
-      activity,
-      validationReport,
-      studentWorkSummary,
-      attemptNumber,
-      failedCriterionCounts,
-    } = req.body as {
-      activity?: Activity;
-      validationReport?: CodeValidationReport;
+    const body = (req.body ?? {}) as {
+      activity?: unknown;
+      validationReport?: unknown;
       studentWorkSummary?: unknown;
       attemptNumber?: unknown;
-      failedCriterionCounts?: Record<string, number>;
+      failedCriterionCounts?: unknown;
     };
+    const { studentWorkSummary, attemptNumber } = body;
 
-    if (!activity || typeof activity !== 'object' || !validationReport || typeof validationReport !== 'object') {
-      res.status(400).json({ error: 'Faltan datos de la actividad o de la validación.' });
+    // Nunca usar el contenido de la actividad tal como llega del navegador:
+    // las actividades base salen de actividades.json y las generadas deben venir firmadas.
+    const resolved = resolveActivityForReview(body.activity, catalog, activitySigner);
+    if (!resolved.ok) {
+      res.status(resolved.status).json({ error: resolved.error });
       return;
     }
+    const activity = resolved.activity;
 
-    if (!isValidActivityId(activity.id)) {
-      res.status(400).json({ error: 'El identificador de la actividad no es válido.' });
+    const validationReport = sanitizeValidationReport(body.validationReport);
+    if (!validationReport) {
+      res.status(400).json({ error: 'Faltan datos de la validación o su formato no es válido.' });
       return;
     }
+    const failedCriterionCounts = sanitizeFailedCounts(body.failedCriterionCounts);
 
     if (typeof studentWorkSummary !== 'string') {
       res.status(400).json({ error: 'El resumen del trabajo enviado debe ser texto.' });
@@ -383,8 +391,7 @@ INSTRUCCIONES DE EVALUACIÓN:
     res.json(finalResult);
   } catch (err) {
     console.error('Error en /api/review:', err);
-    const message = err instanceof Error ? err.message : 'Error interno al revisar con Gemini.';
-    res.status(500).json({ error: message });
+    res.status(500).json({ error: 'El tutor IA no pudo revisar tu trabajo en este momento. Intenta nuevamente en unos minutos.' });
   }
 });
 
@@ -394,17 +401,17 @@ INSTRUCCIONES DE EVALUACIÓN:
  */
 app.post('/api/generate-exercise', requireAuth, aiRateLimiter, async (req, res) => {
   try {
-    const { baseActivity } = req.body as { baseActivity?: Activity };
-    if (!baseActivity || typeof baseActivity !== 'object') {
-      res.status(400).json({ error: 'Falta la actividad base de referencia.' });
-      return;
-    }
-    if (!isValidActivityId(baseActivity.id)) {
+    // Se acepta `baseActivityId` (o, por compatibilidad, `baseActivity.id`), pero el contenido
+    // siempre se toma del catálogo oficial; nunca del cuerpo de la solicitud.
+    const body = (req.body ?? {}) as { baseActivityId?: unknown; baseActivity?: { id?: unknown } };
+    const requestedId = body.baseActivityId ?? body.baseActivity?.id;
+    const rootLevelId = catalog.rootIdOf(requestedId);
+    const baseActivity = rootLevelId ? catalog.get(rootLevelId) : undefined;
+    if (!rootLevelId || !baseActivity) {
       res.status(400).json({ error: 'El identificador de la actividad base no es válido.' });
       return;
     }
 
-    const rootLevelId = baseActivity.id.split('_gen_')[0];
     const ai = getGeminiClient();
 
     const stylePrompt = `Eres un docente chileno de "Asistente Administrativo Contable".
@@ -496,7 +503,7 @@ En "categoria" indica exactamente uno de: "Activo", "Pasivo", "Pérdida", "Ganan
         cuentas: mappedAccounts,
         rubrica: gen.rubrica?.slice(0, 6) || baseActivity.rubrica,
       };
-      res.json(generatedActivity);
+      res.json(activitySigner.sign(generatedActivity));
       return;
     }
 
@@ -631,7 +638,7 @@ Devuelve los montos netos numéricos exactos; el código calculará el IVA 19% y
         ],
         rubrica: gen.rubrica?.slice(0, 6) || baseActivity.rubrica,
       };
-      res.json(generatedActivity);
+      res.json(activitySigner.sign(generatedActivity));
       return;
     }
 
@@ -715,7 +722,7 @@ Genera una empresa chilena y 6 trabajadores chilenos nuevos (nombre, cargo, suel
           totalesAfpEsperados: totals,
           rubrica: gen.rubrica?.slice(0, 6) || baseActivity.rubrica,
         };
-        res.json(generatedActivity);
+        res.json(activitySigner.sign(generatedActivity));
         return;
       } else {
         // E7 Excel version recalculated deterministically
@@ -772,7 +779,7 @@ Genera una empresa chilena y 6 trabajadores chilenos nuevos (nombre, cargo, suel
           },
           rubrica: gen.rubrica?.slice(0, 6) || baseActivity.rubrica,
         };
-        res.json(generatedActivity);
+        res.json(activitySigner.sign(generatedActivity));
         return;
       }
     }
@@ -864,7 +871,7 @@ Para cada pregunta entrega una pista pedagógica que guíe sin revelar la altern
             preguntas: mappedQuestions,
           },
         };
-        res.json(generatedQuiz);
+        res.json(activitySigner.sign(generatedQuiz));
         return;
       }
 
@@ -955,7 +962,7 @@ Incluye instrucciones paso a paso claras (4 a 6 pasos), 3 a 5 párrafos breves p
         },
         rubrica: gen.rubrica?.slice(0, 6) || baseActivity.rubrica,
       };
-      res.json(generatedActivity);
+      res.json(activitySigner.sign(generatedActivity));
       return;
     }
 
@@ -1022,7 +1029,7 @@ Genera una empresa chilena ficticia, 8 ítems/facturas con sus valores Netos en 
         { cell: `C${extraRowNum}`, expected: ivaExtra, requireFormula: true, label: 'IVA desde Bruto' },
       ];
 
-      res.json({
+      res.json(activitySigner.sign({
         ...baseActivity,
         id: `${baseKey}_gen_${Date.now().toString(36)}`,
         baseId: baseKey,
@@ -1038,7 +1045,7 @@ Genera una empresa chilena ficticia, 8 ítems/facturas con sus valores Netos en 
           targetCells,
         },
         rubrica: gen.rubrica?.slice(0, 6) || baseActivity.rubrica,
-      });
+      } as Activity));
       return;
     }
 
@@ -1120,7 +1127,7 @@ Genera una empresa chilena ficticia, 4 nombres cortos de productos y 6 meses (En
         },
       ];
 
-      res.json({
+      res.json(activitySigner.sign({
         ...baseActivity,
         id: `${baseKey}_gen_${Date.now().toString(36)}`,
         baseId: baseKey,
@@ -1135,7 +1142,7 @@ Genera una empresa chilena ficticia, 4 nombres cortos de productos y 6 meses (En
           targetCells,
         },
         rubrica: gen.rubrica?.slice(0, 6) || baseActivity.rubrica,
-      });
+      } as Activity));
       return;
     }
 
@@ -1189,7 +1196,7 @@ Genera un nuevo contexto empresarial chileno (nombre de empresa, nuevo título y
         }
       : undefined;
 
-    res.json({
+    res.json(activitySigner.sign({
       ...baseActivity,
       id: `${baseKey}_gen_${Date.now().toString(36)}`,
       baseId: baseKey,
@@ -1198,11 +1205,10 @@ Genera un nuevo contexto empresarial chileno (nombre de empresa, nuevo título y
       objetivo: gen.objetivo,
       enunciado: gen.enunciado,
       excelSpec: clonedSpec,
-    });
+    } as Activity));
   } catch (err) {
     console.error('Error en /api/generate-exercise:', err);
-    const message = err instanceof Error ? err.message : 'No se pudo generar el nuevo ejercicio.';
-    res.status(500).json({ error: message });
+    res.status(500).json({ error: 'No se pudo generar el nuevo ejercicio. Intenta nuevamente en unos minutos.' });
   }
 });
 

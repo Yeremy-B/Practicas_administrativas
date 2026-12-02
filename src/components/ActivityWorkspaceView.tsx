@@ -149,7 +149,7 @@ export function ActivityWorkspaceView({
           'Content-Type': 'application/json',
           Authorization: `Bearer ${idToken}`,
         },
-        body: JSON.stringify({ baseActivity: activity }),
+        body: JSON.stringify({ baseActivityId: activity.id }),
       });
       if (resp.status === 401) {
         setAuthRequiredNotice(true);

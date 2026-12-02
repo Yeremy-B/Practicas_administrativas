@@ -10,6 +10,8 @@
 7. **Strict Schema & Size Bounds**: No ghost/shadow fields (`hasOnly`), strict `.size()` caps on every string and array (`<= 40` levels, `<= 1200` chars feedback), and `isValidId` regex on all path IDs.
 
 ## 2. The "Dirty Dozen" Payloads (All MUST Return PERMISSION_DENIED)
+Automated in `tests/rules/firestore.rules.test.ts` (run with `npm run test:rules`).
+
 1. **Shadow Field Injection on Progress Create**: Adding `isAdmin: true` to `/users/{uid}`.
 2. **Cross-User Read Attempt**: User B attempting `get` on `/users/userA`.
 3. **Blanket User List Scraping**: Any authenticated user attempting `list` on `/users`.

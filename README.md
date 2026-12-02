@@ -33,11 +33,12 @@ Basado en el material de **Fundación TACAL**:
 ## 🤖 Cómo funciona la revisión con el tutor IA
 
 1. **Inicio de sesión con Google:** para usar la revisión con el tutor IA y generar ejercicios nuevos se requiere iniciar sesión con Google (autenticación verificada en el servidor con Firebase Admin). **Excepción:** los cuestionarios interactivos de Word (`W0` y `W9`) se corrigen localmente por código y funcionan sin cuenta.
-2. **Validación objetiva por código primero:** antes de consultar a Gemini, JavaScript verifica los criterios objetivos (cuadratura Debe = Haber, clasificación exacta, resultados y fórmulas de Excel con tolerancia de redondeo, o propiedades reales del `.docx`).
-3. **Retroalimentación guiada por IA:** Gemini recibe el reporte de validación como verdad base, evalúa los criterios interpretativos (como glosas o redacción formal) y redacta pistas pedagógicas en español de Chile.
-4. **Nunca entrega la respuesta:** el tutor no revela el valor exacto, la cuenta correcta, la medida exacta ni la fórmula completa; hace preguntas o indica qué concepto o pestaña revisar.
-5. **Pistas progresivas:** tras 3 intentos fallidos en un mismo criterio, la orientación se vuelve más concreta sin regalar la solución.
-6. **Avance al 100% y práctica extra:** al aprobar con 100 puntos se muestra celebración con confeti y se desbloquea el siguiente nivel. Además, cada actividad permite descargar sus instrucciones en PDF (sin pauta de solución) y generar ejercicios nuevos de práctica con IA.
+2. **El servidor no confía en la actividad enviada por el navegador:** las actividades base se leen siempre desde `actividades.json` y los ejercicios generados por IA solo se aceptan si conservan la firma HMAC que el servidor les puso al crearlos.
+3. **Validación objetiva por código primero:** antes de consultar a Gemini, JavaScript verifica los criterios objetivos (cuadratura Debe = Haber, clasificación exacta, resultados y fórmulas de Excel con tolerancia de redondeo, o propiedades reales del `.docx`).
+4. **Retroalimentación guiada por IA:** Gemini recibe el reporte de validación como verdad base, evalúa los criterios interpretativos (como glosas o redacción formal) y redacta pistas pedagógicas en español de Chile.
+5. **Nunca entrega la respuesta:** el tutor no revela el valor exacto, la cuenta correcta, la medida exacta ni la fórmula completa; hace preguntas o indica qué concepto o pestaña revisar.
+6. **Pistas progresivas:** tras 3 intentos fallidos en un mismo criterio, la orientación se vuelve más concreta sin regalar la solución.
+7. **Avance al 100% y práctica extra:** al aprobar con 100 puntos se muestra celebración con confeti y se desbloquea el siguiente nivel. Además, cada actividad permite descargar sus instrucciones en PDF (sin pauta de solución) y generar ejercicios nuevos de práctica con IA.
 
 ---
 
@@ -60,11 +61,18 @@ Basado en el material de **Fundación TACAL**:
 .
 ├── actividades.json              # Banco de actividades (C1–C4, E1–E10, W0–W9) y plan de cuentas
 ├── server.ts                     # Servidor Express + Vite middleware + rutas /api/review y /api/generate-exercise
+├── server/
+│   └── activities.ts             # Catálogo oficial de actividades, firma de ejercicios generados y saneamiento de datos
 ├── index.html                    # Punto de entrada HTML
 ├── package.json                  # Dependencias y scripts
 ├── tsconfig.json                 # Configuración de TypeScript
 ├── vite.config.ts                # Configuración de Vite y Tailwind
 ├── firestore.rules               # Reglas de seguridad de Cloud Firestore
+├── firebase.json                 # Configuración del emulador de Firestore (pruebas de reglas)
+├── vitest.config.ts              # Configuración de las pruebas
+├── tests/
+│   ├── unit/                     # Pruebas de validadores, motor Excel y lógica del servidor
+│   └── rules/                    # Pruebas de las reglas de Firestore contra el emulador
 ├── firebase-blueprint.json       # Esquema de colecciones de Firestore
 ├── firebase-applet-config.json   # Configuración del proyecto Firebase
 ├── .env.example                  # Variables de entorno requeridas
@@ -100,7 +108,8 @@ Basado en el material de **Fundación TACAL**:
 ## 🚀 Instalación y ejecución
 
 ### Requisitos previos
-- Node.js 20 o superior (el servidor se ejecuta con tsx).
+- Node.js 22 o superior (el servidor se ejecuta con tsx).
+- Java 21 o superior, solo para ejecutar las pruebas de reglas de Firestore con el emulador.
 - Una clave de API de Google Gemini (`GEMINI_API_KEY`).
 
 ### Pasos
@@ -120,7 +129,15 @@ Basado en el material de **Fundación TACAL**:
    Crea un archivo `.env` en la raíz del proyecto tomando como base `.env.example`:
    ```env
    GEMINI_API_KEY="TU_CLAVE_DE_GEMINI"
+   ACTIVITY_SIGNING_SECRET="un-secreto-largo-y-aleatorio"
    ```
+
+   | Variable | Obligatoria | Descripción |
+   |---|---|---|
+   | `GEMINI_API_KEY` | Sí | Clave de la API de Gemini. |
+   | `GEMINI_MODEL` | No | Modelo de Gemini a usar. Si no se define, se usa el valor por defecto de `server/activities.ts`. |
+   | `ACTIVITY_SIGNING_SECRET` | Recomendada | Secreto con el que el servidor firma los ejercicios generados por IA. Si falta, se usa uno temporal y esos ejercicios dejan de ser válidos al reiniciar el servidor. |
+   | `PORT` | No | Puerto del servidor (por defecto `3000`). |
 
 4. **Ejecutar en modo desarrollo:**
    ```bash
@@ -129,6 +146,14 @@ Basado en el material de **Fundación TACAL**:
    La aplicación quedará disponible en `http://localhost:3000`.
 
 ### Otros comandos disponibles
+- Ejecutar las pruebas unitarias:
+  ```bash
+  npm test
+  ```
+- Ejecutar las pruebas de reglas de Firestore (levanta el emulador automáticamente; requiere Java 21+):
+  ```bash
+  npm run test:rules
+  ```
 - Verificar tipos TypeScript:
   ```bash
   npm run lint
